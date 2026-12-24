@@ -1,0 +1,6 @@
+{
+  "name": "Demirtaş Avize",
+  "description": "Mimari aydınlatma showroom ve katalog — İlkadım, Samsun. Avize, aplik, lambader, abajur, galeri boşluğu ve teknik aydınlatma koleksiyonları.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
