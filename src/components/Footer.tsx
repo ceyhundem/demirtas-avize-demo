@@ -18,7 +18,7 @@ export const Footer: React.FC<FooterProps> = ({ locale, onNavigate }) => {
 
   return (
     <footer className="border-t border-[#EDEBE6]/10 bg-[#161616] text-[#EDEBE6]">
-      <div className="mx-auto max-w-[1380px] px-6 py-16 lg:px-10 lg:py-20">
+      <div className="mx-auto max-w-[1380px] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
           {/* Column 1: Brand */}
           <div className="space-y-4">

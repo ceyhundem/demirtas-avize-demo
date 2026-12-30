@@ -122,18 +122,55 @@ const VIEW_H = 576;
 interface FixtureAnchor {
   slug: string;
   coord: Vec3;
+  elbow: Pt;
+  labelEnd: Pt;
+  align: 'start' | 'end';
 }
 
 const FIXTURE_ANCHORS: FixtureAnchor[] = [
-  { slug: 'galeri-boslugu', coord: [106, 112, 244] },
-  { slug: 'teknik-aydinlatma', coord: [284, 52, 256] },
-  { slug: 'aplik', coord: [446, 22, 214] },
-  { slug: 'avize', coord: [272, 132, 136] },
-  { slug: 'lambader', coord: [426, 180, 116] },
-  { slug: 'abajur', coord: [462, 62, 92] },
+  {
+    slug: 'galeri-boslugu',
+    coord: [106, 112, 244],
+    elbow: [255, 72],
+    labelEnd: [212, 72],
+    align: 'end',
+  },
+  {
+    slug: 'teknik-aydinlatma',
+    coord: [284, 34, 240],
+    elbow: [776, 68],
+    labelEnd: [802, 68],
+    align: 'start',
+  },
+  {
+    slug: 'aplik',
+    coord: [438, 12, 186],
+    elbow: [962, 212],
+    labelEnd: [986, 212],
+    align: 'start',
+  },
+  {
+    slug: 'avize',
+    coord: [272, 124, 86],
+    elbow: [328, 492],
+    labelEnd: [298, 492],
+    align: 'end',
+  },
+  {
+    slug: 'lambader',
+    coord: [392, 178, 86],
+    elbow: [856, 526],
+    labelEnd: [880, 526],
+    align: 'start',
+  },
+  {
+    slug: 'abajur',
+    coord: [462, 62, 72],
+    elbow: [962, 358],
+    labelEnd: [986, 358],
+    align: 'start',
+  },
 ];
-
-const KNOWN_SLUGS = new Set(FIXTURE_ANCHORS.map((f) => f.slug));
 
 const FALLBACK_LABELS: Record<string, { tr: string; en: string }> = {
   avize: { tr: 'Avize', en: 'Chandeliers' },
@@ -155,8 +192,6 @@ export const HouseLightingNavigator: React.FC<HouseLightingNavigatorProps> = ({
 
   const normalizedActive =
     activeCategorySlug && activeCategorySlug !== 'all' ? activeCategorySlug : null;
-
-  const extraCategories = categories.filter((c) => !KNOWN_SLUGS.has(c.seo.slug));
 
   const productCountsBySlug = useMemo(() => {
     const map: Record<string, number> = {};
@@ -182,20 +217,6 @@ export const HouseLightingNavigator: React.FC<HouseLightingNavigatorProps> = ({
   const isFixtureLit = (slug: string) =>
     hoveredSlug === slug || normalizedActive === slug;
   const hasFocus = Boolean(focusedSlug);
-
-  const activeAnchor = hoveredSlug
-    ? FIXTURE_ANCHORS.find((a) => a.slug === hoveredSlug)
-    : null;
-
-  const activeTooltipPos = activeAnchor
-    ? (() => {
-        const [px, py] = iso(...activeAnchor.coord);
-        return {
-          leftPct: Math.min(86, Math.max(14, (px / VIEW_W) * 100)),
-          topPct: Math.min(82, Math.max(8, (py / VIEW_H) * 100)),
-        };
-      })()
-    : null;
 
   const handleFixtureKeyDown = (
     event: React.KeyboardEvent<SVGGElement>,
@@ -242,13 +263,16 @@ export const HouseLightingNavigator: React.FC<HouseLightingNavigatorProps> = ({
         />
 
         {/* Minimalist Gallery Stage Header */}
-        <div className="relative z-10 flex items-center justify-between border-b border-white/[0.08] px-4 py-2.5 text-[10px] tracking-[0.18em] text-[#EDEBE6]/55 sm:px-6">
-          <span>
-            {locale === 'tr'
-              ? '3B MİMARİ MAKET · ARMATÜRLERE DOKUNUN'
-              : '3D ARCHITECTURAL MODEL · SELECT A FIXTURE'}
-          </span>
-          <span className="hidden text-[#C9A25E]/80 sm:inline">
+        <div className="relative z-10 flex items-center justify-between gap-4 border-b border-white/[0.08] px-4 py-2.5 sm:px-6">
+          <div className="flex items-center gap-2 text-[11px] font-medium tracking-[0.04em] text-[#EDEBE6]/82">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C9A25E] shadow-[0_0_8px_rgba(201,162,94,0.85)]" />
+            <span>
+              {locale === 'tr'
+                ? 'Keşfetmek istediğiniz armatüre tıklayın'
+                : 'Click any fixture to explore'}
+            </span>
+          </div>
+          <span className="hidden text-[10px] tracking-[0.18em] text-[#C9A25E]/80 sm:inline whitespace-nowrap">
             {locale === 'tr' ? 'İZOMETRİK KESİT' : 'ISOMETRIC CUTAWAY'}
           </span>
         </div>
@@ -1254,83 +1278,192 @@ export const HouseLightingNavigator: React.FC<HouseLightingNavigatorProps> = ({
               />
             </g>
 
-            {/* ==================== SUBTLE ACTIVE HOTSPOT RINGS ==================== */}
+            {/* ==================== PERSISTENT HOTSPOTS & CALLOUT PINS ==================== */}
             {FIXTURE_ANCHORS.map((anchor) => {
               const lit = isFixtureLit(anchor.slug);
+              const isSelected = normalizedActive === anchor.slug;
+              const isHovered = hoveredSlug === anchor.slug;
               const [cx, cy] = iso(...anchor.coord);
-              if (!lit) return null;
+              const [ex, ey] = anchor.elbow;
+              const [lx, ly] = anchor.labelEnd;
+              const labelText = getLabel(anchor.slug);
+              const showCount = isHovered || isSelected;
+              const displayText = showCount
+                ? `${labelText} · ${productCountsBySlug[anchor.slug] ?? 0}`
+                : labelText;
+              const boxW = Math.max(82, displayText.length * 7.8 + 24);
+              const boxH = 28;
+              const boxX = anchor.align === 'start' ? lx : lx - boxW;
+              const boxY = ly - boxH / 2;
+              const textX = boxX + boxW / 2;
+
               return (
-                <g key={`beacon-${anchor.slug}`} className="pointer-events-none">
-                  <circle cx={cx} cy={cy} r="5" fill="#F59E0B" />
-                  <circle cx={cx} cy={cy} r="10" fill="none" stroke="#FCD34D" strokeOpacity="0.6" strokeWidth="1.2" />
+                <g
+                  key={`callout-${anchor.slug}`}
+                  role="button"
+                  tabIndex={-1}
+                  aria-label={labelText}
+                  data-testid={isHovered ? 'house-tooltip' : undefined}
+                  onMouseEnter={() => setHoveredSlug(anchor.slug)}
+                  onMouseLeave={() => setHoveredSlug(null)}
+                  onClick={() => onSelectCategory(anchor.slug)}
+                  className="cursor-pointer outline-none"
+                >
+                  {/* Hairline leader connector (desktop / tablet) */}
+                  <polyline
+                    points={`${cx.toFixed(1)},${cy.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)} ${lx.toFixed(1)},${ly.toFixed(1)}`}
+                    fill="none"
+                    stroke={lit ? '#C9A25E' : '#EDEBE6'}
+                    strokeOpacity={lit ? 0.92 : 0.3}
+                    strokeWidth={lit ? 1.25 : 0.85}
+                    className="hidden transition-all duration-300 sm:block"
+                  />
+
+                  {/* Persistent warm-brass pulsing hotspot target dot */}
+                  <circle
+                    cx={cx}
+                    cy={cy}
+                    r={lit ? 13 : 10}
+                    fill="none"
+                    stroke="#C9A25E"
+                    strokeWidth={lit ? 1.9 : 1.5}
+                    strokeOpacity={lit ? 0.9 : 0.65}
+                    className="iso-hotspot-ping pointer-events-none"
+                    style={{
+                      transformOrigin: `${cx}px ${cy}px`,
+                      animationDelay: `${FIXTURE_ANCHORS.indexOf(anchor) * 0.35}s`,
+                    }}
+                  />
+                  {lit && (
+                    <circle
+                      cx={cx}
+                      cy={cy}
+                      r="12"
+                      fill="#C9A25E"
+                      fillOpacity="0.24"
+                      stroke="#E9C783"
+                      strokeWidth="1.3"
+                      className="pointer-events-none"
+                    />
+                  )}
+                  <circle
+                    cx={cx}
+                    cy={cy}
+                    r={lit ? 6 : 5}
+                    fill={lit ? '#FFE7AD' : '#C9A25E'}
+                    stroke="#161616"
+                    strokeWidth="1.5"
+                    className="transition-all duration-300"
+                  />
+
+                  {/* Crisp minimal callout badge (desktop / tablet) */}
+                  <g className="hidden sm:block">
+                    <rect
+                      x={boxX}
+                      y={boxY}
+                      width={boxW}
+                      height={boxH}
+                      rx="3"
+                      fill={lit ? '#1E1B16' : '#141312'}
+                      fillOpacity={lit ? 0.96 : 0.86}
+                      stroke={lit ? '#C9A25E' : '#EDEBE6'}
+                      strokeOpacity={lit ? 0.95 : 0.24}
+                      strokeWidth={lit ? 1.15 : 0.8}
+                      className="transition-all duration-300"
+                    />
+                    <text
+                      x={textX}
+                      y={ly + 4.2}
+                      textAnchor="middle"
+                      fontSize="12"
+                      fontWeight={lit ? '600' : '500'}
+                      letterSpacing="0.02em"
+                      fill={lit ? '#F6DFA8' : '#EDEBE6'}
+                      fillOpacity={lit ? 1 : 0.88}
+                      className="select-none transition-colors duration-300"
+                    >
+                      {displayText}
+                    </text>
+                  </g>
                 </g>
               );
             })}
           </svg>
-
-          {/* Sleek Modern Floating Pill Label (Category Name + Item Count) */}
-          {activeAnchor && activeTooltipPos && (
-            <div
-              role="tooltip"
-              data-testid="house-tooltip"
-              style={{
-                left: `${activeTooltipPos.leftPct}%`,
-                top: `${activeTooltipPos.topPct}%`,
-              }}
-              className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full inline-flex items-center gap-2 rounded-full border border-amber-400/55 bg-[#0F1115]/90 px-3.5 py-1.5 text-[11px] font-medium text-[#EDEBE6] shadow-xl backdrop-blur-md whitespace-nowrap"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)]" />
-              <span className="tracking-[0.02em]">{getLabel(activeAnchor.slug)}</span>
-              <span className="text-white/30">·</span>
-              <span className="tabular-nums text-[10px] text-amber-300/95">
-                {getCountLabel(activeAnchor.slug)}
-              </span>
-            </div>
-          )}
         </div>
       </div>
 
-      {/* Bottom Filter Status Strip + Modern Pill Reset Button */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-[#141312] px-4 py-3.5 sm:px-6">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <div className="flex items-center gap-2.5">
-            <span className="text-[10px] tracking-[0.16em] text-[#EDEBE6]/45">
-              {locale === 'tr' ? 'SEÇİLİ ALAN' : 'ACTIVE ZONE'}
+      {/* Quick Synchronized Category Tab Strip Underneath */}
+      <div className="border-t border-white/[0.08] bg-[#141312]">
+        <div
+          role="tablist"
+          aria-label={locale === 'tr' ? 'Hızlı kategori seçimi' : 'Quick category selection'}
+          className="no-scrollbar flex items-center gap-1 overflow-x-auto px-4 py-2.5 sm:px-6"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={!normalizedActive}
+            onClick={() => onSelectCategory(null)}
+            className={`relative shrink-0 border-b px-3 py-2 text-[11px] font-medium tracking-[0.06em] uppercase transition-colors whitespace-nowrap ${
+              !normalizedActive
+                ? 'border-[#C9A25E] text-[#EDEBE6]'
+                : 'border-transparent text-[#EDEBE6]/52 hover:text-[#EDEBE6]/88'
+            }`}
+          >
+            {locale === 'tr' ? 'Tümü' : 'All'}
+            <span className="ml-1.5 tabular-nums text-[10px] text-[#C9A25E]/80">
+              {products.length}
             </span>
-            <span
-              data-testid="house-active-label"
-              className="font-serif text-[18px] leading-none text-[#EDEBE6]"
-            >
-              {activeLabel}
-            </span>
-            {normalizedActive && (
-              <span className="inline-flex items-center rounded-full bg-amber-500/15 px-2.5 py-0.5 tabular-nums text-[10px] font-medium text-amber-300">
-                {getCountLabel(normalizedActive)}
-              </span>
-            )}
-          </div>
+          </button>
 
-          {/* Extra custom categories added via Admin Panel */}
-          {extraCategories.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2 border-l border-white/15 pl-4">
-              {extraCategories.map((cat) => {
-                const isSelected = normalizedActive === cat.seo.slug;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => onSelectCategory(cat.seo.slug)}
-                    className={`rounded-full px-3 py-1 text-[11px] transition-colors ${
-                      isSelected
-                        ? 'bg-amber-500 text-[#0F1115] font-medium'
-                        : 'bg-white/[0.07] text-[#EDEBE6]/75 hover:bg-white/[0.14] hover:text-white'
-                    }`}
-                  >
-                    {cat.name[locale]}
-                  </button>
-                );
-              })}
-            </div>
+          {categories.map((cat) => {
+            const slug = cat.seo.slug;
+            const isSelected = normalizedActive === slug;
+            const isHovered = hoveredSlug === slug;
+            const count = productCountsBySlug[slug] ?? 0;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onMouseEnter={() => setHoveredSlug(slug)}
+                onMouseLeave={() => setHoveredSlug(null)}
+                onClick={() => onSelectCategory(slug)}
+                className={`relative shrink-0 border-b px-3 py-2 text-[11px] font-medium tracking-[0.06em] uppercase transition-colors whitespace-nowrap ${
+                  isSelected
+                    ? 'border-[#C9A25E] text-[#EDEBE6]'
+                    : isHovered
+                      ? 'border-[#C9A25E]/55 text-[#F6DFA8]'
+                      : 'border-transparent text-[#EDEBE6]/55 hover:text-[#EDEBE6]/90'
+                }`}
+              >
+                {cat.name[locale]}
+                <span className="ml-1.5 tabular-nums text-[10px] text-[#C9A25E]/72">
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Bottom Active Zone Status & Reset Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] bg-[#171614] px-4 py-3 sm:px-6">
+        <div className="flex items-center gap-2.5">
+          <span className="text-[10px] tracking-[0.16em] text-[#EDEBE6]/45">
+            {locale === 'tr' ? 'SEÇİLİ ALAN' : 'ACTIVE ZONE'}
+          </span>
+          <span
+            data-testid="house-active-label"
+            className="font-serif text-[18px] leading-none text-[#EDEBE6]"
+          >
+            {activeLabel}
+          </span>
+          {normalizedActive && (
+            <span className="inline-flex items-center border border-[#C9A25E]/40 bg-[#C9A25E]/12 px-2 py-0.5 tabular-nums text-[10px] font-medium text-[#E9C783]">
+              {getCountLabel(normalizedActive)}
+            </span>
           )}
         </div>
 
@@ -1338,10 +1471,10 @@ export const HouseLightingNavigator: React.FC<HouseLightingNavigatorProps> = ({
           type="button"
           onClick={() => onSelectCategory(null)}
           data-testid="house-reset-btn"
-          className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-4 text-[11px] font-medium tracking-[0.04em] transition-all whitespace-nowrap ${
+          className={`inline-flex min-h-[34px] items-center gap-1.5 border px-3.5 text-[11px] font-medium tracking-[0.04em] transition-all whitespace-nowrap ${
             normalizedActive
-              ? 'border-amber-400 bg-amber-500 text-[#0F1115] hover:bg-amber-400'
-              : 'border-white/20 bg-white/[0.06] text-[#EDEBE6]/80 hover:border-amber-400/60 hover:text-white'
+              ? 'border-[#C9A25E] bg-[#C9A25E] text-[#161616] hover:bg-[#D9B573]'
+              : 'border-white/20 bg-white/[0.04] text-[#EDEBE6]/78 hover:border-[#C9A25E]/65 hover:text-[#EDEBE6]'
           }`}
         >
           <RotateCcw className="h-3 w-3" strokeWidth={1.75} />

@@ -49,24 +49,24 @@ function getActivityMeta(action: ActivityLogEntry['action']) {
     case 'product_added':
     case 'category_added':
       return {
-        icon: <Plus className="h-3.5 w-3.5 text-amber-600" strokeWidth={2} />,
-        bg: 'bg-amber-50',
+        icon: <Plus className="h-3.5 w-3.5 text-[#8E6F3A]" strokeWidth={1.75} />,
+        bg: 'bg-[#C9A25E]/14',
       };
     case 'product_deleted':
     case 'category_deleted':
       return {
-        icon: <Trash2 className="h-3.5 w-3.5 text-rose-600" strokeWidth={1.75} />,
-        bg: 'bg-rose-50',
+        icon: <Trash2 className="h-3.5 w-3.5 text-[#8B3A3A]" strokeWidth={1.6} />,
+        bg: 'bg-[#8B3A3A]/10',
       };
     case 'catalog_reset':
       return {
-        icon: <RefreshCw className="h-3.5 w-3.5 text-slate-600" strokeWidth={1.75} />,
-        bg: 'bg-slate-100',
+        icon: <RefreshCw className="h-3.5 w-3.5 text-[#1C1D1F]/70" strokeWidth={1.6} />,
+        bg: 'bg-[#EFECE6]',
       };
     default:
       return {
-        icon: <Edit3 className="h-3.5 w-3.5 text-blue-600" strokeWidth={1.75} />,
-        bg: 'bg-blue-50',
+        icon: <Edit3 className="h-3.5 w-3.5 text-[#1C1D1F]/75" strokeWidth={1.6} />,
+        bg: 'bg-[#EFECE6]',
       };
   }
 }
@@ -97,8 +97,8 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
       label: 'Toplam Ürün',
       value: metrics.totalProducts,
       badge: 'Aktif',
-      badgeClass: 'bg-amber-50 text-amber-700 ring-amber-200/70',
-      iconBg: 'bg-amber-50 text-amber-600',
+      badgeClass: 'border-[#C9A25E]/35 bg-[#C9A25E]/10 text-[#8E6F3A]',
+      iconBg: 'bg-[#F3EFE8] text-[#8E6F3A]',
       hint: 'Katalogdaki sergilenen modeller',
       icon: Lamp,
       onClick: onGoToProducts,
@@ -107,8 +107,8 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
       label: 'Aktif Kategori',
       value: metrics.activeCategories,
       badge: 'Vitrin',
-      badgeClass: 'bg-slate-100 text-slate-700 ring-slate-200/80',
-      iconBg: 'bg-slate-100 text-slate-700',
+      badgeClass: 'border-[#E4DFD6] bg-[#F5F3EF] text-[#1C1D1F]/70',
+      iconBg: 'bg-[#F3EFE8] text-[#1C1D1F]/75',
       hint: 'Koleksiyon grupları',
       icon: FolderTree,
       onClick: undefined,
@@ -118,9 +118,9 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
       value: metrics.seoCompletionRatio,
       badge: isSeoComplete ? 'Tam' : 'İzleniyor',
       badgeClass: isSeoComplete
-        ? 'bg-emerald-50 text-emerald-700 ring-emerald-200/70'
-        : 'bg-amber-50 text-amber-700 ring-amber-200/70',
-      iconBg: 'bg-emerald-50 text-emerald-600',
+        ? 'border-[#3E6B52]/25 bg-[#3E6B52]/10 text-[#2E543F]'
+        : 'border-[#C9A25E]/35 bg-[#C9A25E]/10 text-[#8E6F3A]',
+      iconBg: isSeoComplete ? 'bg-[#3E6B52]/10 text-[#2E543F]' : 'bg-[#F3EFE8] text-[#8E6F3A]',
       hint: 'Meta başlık ve açıklama oranı',
       icon: CheckCircle2,
       onClick: canManageSeo ? onGoToSeo : undefined,
@@ -129,8 +129,8 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
       label: 'Toplam Görsel',
       value: metrics.totalImages,
       badge: 'Medya',
-      badgeClass: 'bg-blue-50 text-blue-700 ring-blue-200/70',
-      iconBg: 'bg-blue-50 text-blue-600',
+      badgeClass: 'border-[#E4DFD6] bg-[#F5F3EF] text-[#1C1D1F]/70',
+      iconBg: 'bg-[#F3EFE8] text-[#1C1D1F]/75',
       hint: 'Kapak ve galeri görseli',
       icon: ImageIcon,
       onClick: undefined,
@@ -138,48 +138,40 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
   ];
 
   return (
-    <div className="space-y-6">
-      {/* Welcome Banner — Matte Slate-Black with luminous ambient glow */}
-      <section className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0F1115] px-7 py-8 text-white shadow-sm md:px-10 md:py-10">
+    <div className="space-y-7">
+      {/* Welcome Banner — Deep Matte Anthracite with subtle warm brass glow */}
+      <section className="relative overflow-hidden rounded-lg border border-[#161616]/15 bg-[#161616] px-7 py-9 text-[#EDEBE6] md:px-10 md:py-10">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-16 -top-24 h-80 w-80 rounded-full opacity-40"
+          className="pointer-events-none absolute -right-14 -top-24 h-80 w-80 rounded-full opacity-30"
           style={{
             background:
-              'radial-gradient(circle, rgba(245,158,11,0.38) 0%, rgba(15,17,21,0) 68%)',
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full opacity-25"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(99,102,241,0.35) 0%, rgba(15,17,21,0) 70%)',
+              'radial-gradient(circle, rgba(201,162,94,0.45) 0%, rgba(22,22,22,0) 70%)',
           }}
         />
         <div className="relative z-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div className="max-w-xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/25 bg-amber-500/10 px-3 py-1 text-[11px] font-medium text-amber-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+            <span className="inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.18em] text-[#C9A25E]">
+              <span className="h-px w-5 bg-[#C9A25E]" />
               Operasyon Merkezi
             </span>
-            <h2 className="mt-4 text-[clamp(1.6rem,2.6vw,2.15rem)] font-semibold tracking-tight text-white leading-tight">
+            <h2 className="admin-serif mt-3 text-[clamp(1.9rem,3vw,2.55rem)] font-normal leading-tight text-[#EDEBE6]">
               Katalog Yönetimine Hoş Geldiniz
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-400">
-              Yetkiniz dahilindeki ürün, kategori ve SEO işlemlerini tek bir modern kontrol merkezinden yönetin.
+            <p className="mt-2.5 text-sm leading-relaxed text-[#EDEBE6]/68">
+              Yetkiniz dahilindeki ürün, kategori ve SEO işlemlerini tek bir zarif yönetim merkezinden düzenleyin.
             </p>
           </div>
 
           <button
             type="button"
             onClick={onGoToProducts}
-            className="group inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-lg bg-amber-500 px-5 py-2.5 text-sm font-medium text-[#0F1115] shadow-sm transition-all hover:bg-amber-400 whitespace-nowrap"
+            className="group inline-flex min-h-[42px] shrink-0 items-center gap-2.5 rounded-md border border-[#C9A25E] bg-[#C9A25E] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.1em] text-[#161616] transition-colors hover:bg-transparent hover:text-[#EDEBE6] whitespace-nowrap"
           >
             <span>Ürünleri Yönet</span>
             <ArrowRight
-              className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-              strokeWidth={1.75}
+              className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+              strokeWidth={1.6}
             />
           </button>
         </div>
@@ -193,19 +185,21 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
           const content = (
             <div className="flex h-full flex-col justify-between">
               <div className="flex items-start justify-between gap-3">
-                <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${card.iconBg}`}>
-                  <Icon className="h-5 w-5" strokeWidth={1.75} />
+                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md ${card.iconBg}`}>
+                  <Icon className="h-4.5 w-4.5" strokeWidth={1.5} />
                 </span>
-                <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium ring-1 ring-inset ${card.badgeClass}`}>
+                <span className={`inline-flex items-center rounded-sm border px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.08em] ${card.badgeClass}`}>
                   {card.badge}
                 </span>
               </div>
               <div className="mt-5">
-                <p className="text-xs font-medium text-slate-500">{card.label}</p>
-                <p className="mt-1 text-3xl font-semibold tabular-nums tracking-tight text-slate-900">
+                <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#1C1D1F]/55">
+                  {card.label}
+                </p>
+                <p className="mt-1.5 text-3xl font-medium tabular-nums tracking-tight text-[#1C1D1F]">
                   {card.value}
                 </p>
-                <p className="mt-1 text-xs text-slate-400">{card.hint}</p>
+                <p className="mt-1 text-xs text-[#1C1D1F]/48">{card.hint}</p>
               </div>
             </div>
           );
@@ -216,7 +210,7 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
                 key={card.label}
                 type="button"
                 onClick={card.onClick}
-                className="w-full rounded-2xl border border-[#E5E7EB] bg-white p-5 text-left shadow-sm transition-all hover:border-amber-300 hover:shadow-md"
+                className="w-full rounded-lg border border-[#E4DFD6] bg-[#FCFBFA] p-5 text-left transition-colors hover:border-[#C9A25E]"
               >
                 {content}
               </button>
@@ -226,7 +220,7 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
           return (
             <div
               key={card.label}
-              className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm"
+              className="rounded-lg border border-[#E4DFD6] bg-[#FCFBFA] p-5"
             >
               {content}
             </div>
@@ -237,29 +231,29 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
       {/* Two-Column Bottom Grid */}
       <section className="grid grid-cols-1 gap-6 xl:grid-cols-12">
         {/* Left: Son Eklenen Ürünler */}
-        <div className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-sm xl:col-span-7">
-          <div className="flex items-center justify-between border-b border-[#E5E7EB] px-6 py-4">
-            <h3 className="text-sm font-semibold text-slate-900">Son Eklenen Ürünler</h3>
+        <div className="overflow-hidden rounded-lg border border-[#E4DFD6] bg-[#FCFBFA] xl:col-span-7">
+          <div className="flex items-center justify-between border-b border-[#E4DFD6] px-6 py-4">
+            <h3 className="admin-serif text-xl font-normal text-[#1C1D1F]">Son Eklenen Ürünler</h3>
             <button
               type="button"
               onClick={onGoToProducts}
-              className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium text-amber-700 transition-colors hover:bg-amber-50 hover:text-amber-800"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#8E6F3A] transition-colors hover:text-[#1C1D1F]"
             >
               <span>Tümünü Gör</span>
-              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
             </button>
           </div>
 
-          <div className="divide-y divide-[#F1F3F5]">
+          <div className="divide-y divide-[#ECE8E0]">
             {recentProducts.map((product) => {
               const cat = findCategoryById(categories, product.categoryId);
               return (
                 <div
                   key={product.id}
-                  className="flex items-center justify-between gap-4 px-6 py-3.5 transition-colors hover:bg-[#F8F9FA]"
+                  className="flex items-center justify-between gap-4 px-6 py-3.5 transition-colors hover:bg-[#F5F3EF]/65"
                 >
-                  <div className="flex min-w-0 items-center gap-3.5">
-                    <div className="aspect-[4/3] w-14 shrink-0 overflow-hidden rounded-lg border border-[#E5E7EB] bg-slate-50">
+                  <div className="flex min-w-0 items-center gap-4">
+                    <div className="aspect-[4/3] w-14 shrink-0 overflow-hidden rounded-md border border-[#E4DFD6] bg-[#F5F3EF]">
                       <SafeImage
                         src={product.coverImage}
                         alt={product.name.tr}
@@ -269,15 +263,13 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
                       />
                     </div>
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-medium text-slate-900">
+                      <p className="truncate text-sm font-medium text-[#1C1D1F]">
                         {product.name.tr}
                       </p>
-                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                        <span className="font-mono text-[11px] tabular-nums text-slate-500">
-                          {product.sku}
-                        </span>
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#1C1D1F]/55">
+                        <span className="font-mono text-[11px] tabular-nums">{product.sku}</span>
                         {cat && (
-                          <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
+                          <span className="inline-flex items-center rounded-sm border border-[#E4DFD6] bg-[#F5F3EF] px-2 py-0.5 text-[10px] font-medium text-[#1C1D1F]/72">
                             {cat.name.tr}
                           </span>
                         )}
@@ -289,9 +281,9 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
                     <button
                       type="button"
                       onClick={() => onEditProduct(product)}
-                      className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 text-xs font-medium text-slate-700 shadow-xs transition-colors hover:border-amber-300 hover:bg-amber-50/60 hover:text-slate-900"
+                      className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-[#E4DFD6] bg-white px-3 text-xs font-medium text-[#1C1D1F]/80 transition-colors hover:border-[#C9A25E] hover:text-[#1C1D1F]"
                     >
-                      <Edit3 className="h-3 w-3" strokeWidth={1.75} />
+                      <Edit3 className="h-3 w-3" strokeWidth={1.6} />
                       <span>Düzenle</span>
                     </button>
                   )}
@@ -299,7 +291,7 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
               );
             })}
             {recentProducts.length === 0 && (
-              <p className="px-6 py-10 text-center text-sm text-slate-500">
+              <p className="px-6 py-10 text-center text-sm text-[#1C1D1F]/55">
                 Henüz eklenmiş ürün bulunmuyor.
               </p>
             )}
@@ -307,32 +299,32 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
         </div>
 
         {/* Right: Son İşlemler */}
-        <div className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-sm xl:col-span-5">
-          <div className="flex items-center justify-between border-b border-[#E5E7EB] px-6 py-4">
-            <h3 className="text-sm font-semibold text-slate-900">Son İşlemler</h3>
-            <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 tabular-nums text-[11px] font-medium text-slate-600">
+        <div className="overflow-hidden rounded-lg border border-[#E4DFD6] bg-[#FCFBFA] xl:col-span-5">
+          <div className="flex items-center justify-between border-b border-[#E4DFD6] px-6 py-4">
+            <h3 className="admin-serif text-xl font-normal text-[#1C1D1F]">Son İşlemler</h3>
+            <span className="rounded-sm border border-[#E4DFD6] bg-[#F5F3EF] px-2 py-0.5 tabular-nums text-[10px] font-medium text-[#1C1D1F]/65">
               {activityLog.length} kayıt
             </span>
           </div>
 
-          <ul className="divide-y divide-[#F1F3F5]">
+          <ul className="divide-y divide-[#ECE8E0]">
             {activityLog.slice(0, 7).map((entry) => {
               const meta = getActivityMeta(entry.action);
               return (
-                <li key={entry.id} className="flex items-start gap-3.5 px-6 py-3.5 transition-colors hover:bg-[#F8F9FA]">
-                  <span className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${meta.bg}`}>
+                <li key={entry.id} className="flex items-start gap-3.5 px-6 py-3.5 transition-colors hover:bg-[#F5F3EF]/55">
+                  <span className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md ${meta.bg}`}>
                     {meta.icon}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[13px] font-medium text-slate-900">
+                    <p className="text-[13px] font-medium text-[#1C1D1F]">
                       {entry.label}
                     </p>
                     {entry.detail && (
-                      <p className="mt-0.5 truncate text-xs text-slate-500">
+                      <p className="mt-0.5 truncate text-xs text-[#1C1D1F]/55">
                         {entry.detail}
                       </p>
                     )}
-                    <p className="mt-1 tabular-nums text-[11px] text-slate-400">
+                    <p className="mt-1 tabular-nums text-[11px] text-[#1C1D1F]/42">
                       {formatRelativeTime(entry.timestamp)}
                     </p>
                   </div>

@@ -47,7 +47,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         {/* Very restrained warm daylight radial glow */}
         <div aria-hidden="true" className="hero-ambient-glow pointer-events-none absolute inset-0" />
 
-        <div className="relative z-10 mx-auto w-full max-w-[1380px] px-6 pb-16 pt-28 md:pb-24 lg:px-10">
+        <div className="relative z-10 mx-auto w-full max-w-[1380px] px-4 pb-16 pt-28 sm:px-6 md:pb-24 lg:px-10">
           <div className="max-w-3xl">
             <p className="mb-5 text-xs tracking-[0.18em] text-[#C9A25E]">
               {copy.hero.kicker}
@@ -85,7 +85,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* Compact Architectural Category Index */}
-      <section className="mx-auto max-w-[1380px] px-6 py-14 lg:px-10 lg:py-20">
+      <section className="mx-auto max-w-[1380px] px-4 py-14 sm:px-6 lg:px-10 lg:py-20">
         <div className="mb-8 flex flex-col justify-between gap-5 border-b border-[#EDEBE6]/10 pb-6 md:flex-row md:items-end">
           <div className="max-w-xl">
             <p className="mb-2 text-xs tracking-[0.16em] text-[#C9A25E]">
@@ -167,8 +167,8 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* Proje & Mimari Çözümler Highlight Section */}
       <section className="border-y border-[#EDEBE6]/10 bg-[#1C1D1F]">
-        <div className="mx-auto grid max-w-[1380px] grid-cols-1 items-stretch lg:grid-cols-12">
-          <div className="relative min-h-[380px] overflow-hidden border-b border-[#EDEBE6]/10 lg:col-span-6 lg:min-h-[540px] lg:border-b-0 lg:border-r">
+        <div className="mx-auto grid max-w-[1380px] grid-cols-1 items-stretch px-4 sm:px-6 lg:grid-cols-12 lg:px-10">
+          <div className="relative min-h-[380px] overflow-hidden border border-[#EDEBE6]/10 lg:col-span-6 lg:my-14 lg:min-h-[520px]">
             <SafeImage
               src={ASSETS.galeriAtrium}
               alt={copy.home.projectsTitle}
@@ -176,7 +176,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               className="h-full w-full object-cover"
             />
           </div>
-          <div className="flex flex-col justify-center px-6 py-16 lg:col-span-6 lg:px-16 lg:py-24">
+          <div className="flex flex-col justify-center py-12 lg:col-span-6 lg:py-16 lg:pl-14 xl:pl-20">
             <p className="mb-4 text-xs tracking-[0.16em] text-[#C9A25E]">
               {locale === 'tr' ? 'Mimari İş Birliği' : 'Architectural Collaboration'}
             </p>
@@ -214,7 +214,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* Minimalist Showroom Contact Band */}
-      <section className="mx-auto max-w-[1380px] px-6 py-20 lg:px-10 lg:py-24">
+      <section className="mx-auto max-w-[1380px] px-4 py-20 sm:px-6 lg:px-10 lg:py-24">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-5">
             <p className="mb-3 text-xs tracking-[0.16em] text-[#C9A25E]">
