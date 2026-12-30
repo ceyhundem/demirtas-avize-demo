@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
+import { AdminSessionUser, AdminUserRecord } from './types/auth';
 import { Category, Locale, Product } from './types/catalog';
 import { catalogRepository } from './services/catalogRepository';
+import { authRepository } from './services/authRepository';
 import { getEffectiveMetaTitle } from './utils/catalogLogic';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
@@ -9,10 +11,20 @@ import { CollectionPage } from './components/CollectionPage';
 import { ProductDetailPage } from './components/ProductDetailPage';
 import { AboutPage, ContactPage, ProjectsPage } from './components/EditorialPages';
 import { AdminPanel } from './components/AdminPanel';
+import { AdminLoginScreen } from './components/admin/AdminLoginScreen';
 
 function normalizePath(pathname: string): string {
   if (!pathname || pathname === '/') return '/';
   return pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+}
+
+function isAdminRoute(path: string): boolean {
+  return (
+    path === '/admin' ||
+    path.startsWith('/admin/') ||
+    path === '/demirtas' ||
+    path.startsWith('/demirtas/')
+  );
 }
 
 export default function App() {
@@ -26,6 +38,11 @@ export default function App() {
   const [products, setProducts] = useState<Product[]>(
     () => catalogRepository.load().products
   );
+  const [users, setUsers] = useState<AdminUserRecord[]>(() =>
+    authRepository.loadUsers()
+  );
+  // Active session held strictly in React memory (never persisted as raw secret tokens)
+  const [sessionUser, setSessionUser] = useState<AdminSessionUser | null>(null);
 
   // Sync browser back/forward history
   useEffect(() => {
@@ -67,14 +84,34 @@ export default function App() {
     [categories]
   );
 
+  const handleSaveUsers = useCallback(
+    (nextUsers: AdminUserRecord[]) => {
+      setUsers(nextUsers);
+      authRepository.saveUsers(nextUsers);
+      // Sync live session if current user's role or permissions changed
+      setSessionUser((prev) => {
+        if (!prev) return null;
+        const updated = nextUsers.find((u) => u.id === prev.id);
+        if (!updated) return null;
+        const { passwordDigest: _ignored, ...safeUser } = updated;
+        return { ...safeUser, permissions: { ...safeUser.permissions } };
+      });
+    },
+    []
+  );
+
   const handleResetDefaults = useCallback(() => {
     const fresh = catalogRepository.reset();
     setCategories(fresh.categories);
     setProducts(fresh.products);
   }, []);
 
+  const handleLogout = useCallback(() => {
+    setSessionUser(null);
+  }, []);
+
   // Resolve active route
-  const isAdmin = currentPath === '/admin' || currentPath.startsWith('/admin/');
+  const isAdmin = isAdminRoute(currentPath);
   const categoryMatch = currentPath.match(/^\/koleksiyon\/([^/]+)$/);
   const productMatch = currentPath.match(/^\/urun\/([^/]+)$/);
 
@@ -91,12 +128,14 @@ export default function App() {
   // Dynamic SEO title & meta description updates
   useEffect(() => {
     document.documentElement.lang = isAdmin ? 'tr' : locale;
-    let title = 'Demirtaş Avize | Mimari Aydınlatma Showroom & Katalog Samsun';
+    let title = 'Demirtaş Aydınlatma | Mimari Aydınlatma Showroom & Katalog Samsun';
     let desc =
-      'Demirtaş Avize — Samsun İlkadım mimari aydınlatma galerisi. Avize, aplik, lambader, abajur, galeri boşluğu ve teknik aydınlatma koleksiyonları.';
+      'Demirtaş Aydınlatma — Samsun İlkadım mimari aydınlatma galerisi. Avize, aplik, lambader, abajur, galeri boşluğu ve teknik aydınlatma koleksiyonları.';
 
     if (isAdmin) {
-      title = 'Yönetim Paneli | Demirtaş Avize Samsun';
+      title = sessionUser
+        ? 'Yönetim Paneli | Demirtaş Aydınlatma Samsun'
+        : 'Yönetim Girişi | Demirtaş Aydınlatma Samsun';
     } else if (activeProduct) {
       title =
         locale === 'tr'
@@ -110,16 +149,25 @@ export default function App() {
           : getEffectiveMetaTitle('', activeCategory.name.en);
       if (activeCategory.seo.metaDescription) desc = activeCategory.seo.metaDescription;
     } else if (currentPath === '/koleksiyon') {
-      title = locale === 'tr' ? 'Koleksiyonlar | Demirtaş Avize Samsun' : 'Collections | Demirtaş Avize Samsun';
+      title =
+        locale === 'tr'
+          ? 'Koleksiyonlar | Demirtaş Aydınlatma Samsun'
+          : 'Collections | Demirtaş Aydınlatma Samsun';
     } else if (currentPath === '/projeler') {
       title =
         locale === 'tr'
-          ? 'Proje & Mimari Çözümler | Demirtaş Avize Samsun'
-          : 'Projects & Architectural Solutions | Demirtaş Avize Samsun';
+          ? 'Proje & Mimari Çözümler | Demirtaş Aydınlatma Samsun'
+          : 'Projects & Architectural Solutions | Demirtaş Aydınlatma Samsun';
     } else if (currentPath === '/hakkimizda') {
-      title = locale === 'tr' ? 'Hakkımızda | Demirtaş Avize Samsun' : 'About | Demirtaş Avize Samsun';
+      title =
+        locale === 'tr'
+          ? 'Hakkımızda | Demirtaş Aydınlatma Samsun'
+          : 'About | Demirtaş Aydınlatma Samsun';
     } else if (currentPath === '/iletisim') {
-      title = locale === 'tr' ? 'İletişim | Demirtaş Avize Samsun' : 'Contact | Demirtaş Avize Samsun';
+      title =
+        locale === 'tr'
+          ? 'İletişim | Demirtaş Aydınlatma Samsun'
+          : 'Contact | Demirtaş Aydınlatma Samsun';
     }
 
     document.title = title;
@@ -127,16 +175,30 @@ export default function App() {
     if (metaDescEl) {
       metaDescEl.setAttribute('content', desc);
     }
-  }, [activeCategory, activeProduct, currentPath, isAdmin, locale]);
+  }, [activeCategory, activeProduct, currentPath, isAdmin, locale, sessionUser]);
 
   if (isAdmin) {
+    if (!sessionUser) {
+      return (
+        <AdminLoginScreen
+          users={users}
+          onAuthenticated={setSessionUser}
+          onNavigateHome={() => navigate('/')}
+        />
+      );
+    }
+
     return (
       <AdminPanel
+        currentUser={sessionUser}
+        users={users}
         categories={categories}
         products={products}
+        onSaveUsers={handleSaveUsers}
         onSaveCategories={handleSaveCategories}
         onSaveProducts={handleSaveProducts}
         onResetDefaults={handleResetDefaults}
+        onLogout={handleLogout}
         onNavigate={navigate}
       />
     );

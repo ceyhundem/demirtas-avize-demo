@@ -4,6 +4,7 @@ import { Category, Locale, Product } from '../types/catalog';
 import { UI_COPY } from '../data/seedData';
 import { buildWhatsAppUrl, findCategoryById } from '../utils/catalogLogic';
 import { SafeImage } from './SafeImage';
+import { ProductCard } from './ProductCard';
 import { parseBlueprintVariant } from './TechnicalDrawing';
 
 interface ProductDetailPageProps {
@@ -49,7 +50,13 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
   const name = product.name[locale];
   const category = findCategoryById(categories, product.categoryId);
-  const mediaList = [product.coverImage, ...product.galleryImages.filter(Boolean)];
+  const mediaList = Array.from(
+    new Set([
+      product.coverImage,
+      ...(product.hoverImage?.trim() ? [product.hoverImage.trim()] : []),
+      ...product.galleryImages.filter(Boolean),
+    ])
+  );
   const activeMedia = mediaList[selectedIndex] ?? product.coverImage;
   const whatsappUrl = buildWhatsAppUrl(name, product.sku, locale);
 
@@ -228,29 +235,13 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
             </h2>
             <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
               {relatedProducts.map((item) => (
-                <a
+                <ProductCard
                   key={item.id}
-                  href={`/urun/${item.seo.slug}`}
-                  onClick={(e) => handleLink(e, `/urun/${item.seo.slug}`)}
-                  className="group block"
-                >
-                  <div className="aspect-[4/3] w-full overflow-hidden border border-[#1C1D1F]/10 bg-[#ECE9E2] transition-colors group-hover:border-[#C9A25E]">
-                    <SafeImage
-                      src={item.coverImage}
-                      alt={item.seo.imageAlt || item.name[locale]}
-                      tone="light"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <div className="mt-4 flex items-baseline justify-between gap-4 border-b border-[#1C1D1F]/12 pb-3">
-                    <h3 className="font-serif text-xl font-normal text-[#1C1D1F] group-hover:text-[#8E6F3A]">
-                      {item.name[locale]}
-                    </h3>
-                    <span className="tabular-nums text-[11px] tracking-[0.12em] text-[#1C1D1F]/55">
-                      {item.sku}
-                    </span>
-                  </div>
-                </a>
+                  product={item}
+                  locale={locale}
+                  onNavigate={onNavigate}
+                  variant="related"
+                />
               ))}
             </div>
           </div>

@@ -1,9 +1,8 @@
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import { Category, Locale, Product } from '../types/catalog';
 import { UI_COPY } from '../data/seedData';
 import { filterProductsByCategory, findCategoryById, sortCategories } from '../utils/catalogLogic';
-import { SafeImage } from './SafeImage';
+import { ProductCard } from './ProductCard';
 
 interface CollectionPageProps {
   categories: Category[];
@@ -142,64 +141,15 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
             className="grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3"
           >
             {filteredProducts.map((product) => {
-              const name = product.name[locale];
-              const secondaryImage = product.galleryImages[0];
               const category = findCategoryById(sortedCategories, product.categoryId);
-              const detailPath = `/urun/${product.seo.slug}`;
-
               return (
-                <a
+                <ProductCard
                   key={product.id}
-                  href={detailPath}
-                  onClick={(e) => handleLink(e, detailPath)}
-                  className="group flex h-full flex-col"
-                >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden border border-[#1C1D1F]/8 bg-[#ECE9E2] transition-colors duration-300 group-hover:border-[#C9A25E]">
-                    <div className="h-full w-full transition-opacity duration-300 group-hover:opacity-95">
-                      <SafeImage
-                        src={product.coverImage}
-                        alt={product.seo.imageAlt || name}
-                        tone="light"
-                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]"
-                      />
-                    </div>
-
-                    {/* Subtle secondary image swap on hover */}
-                    {secondaryImage && (
-                      <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-400 group-hover:opacity-100">
-                        <SafeImage
-                          src={secondaryImage}
-                          alt={`${name} — ${locale === 'tr' ? 'alternatif görünüm' : 'alternate view'}`}
-                          tone="light"
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Clean gallery metadata: ONLY Product Name & SKU (and quiet category kicker) */}
-                  <div className="flex flex-1 flex-col justify-between border-b border-[#1C1D1F]/12 pb-5 pt-5 transition-colors duration-200 group-hover:border-[#C9A25E]">
-                    <div className="flex items-start justify-between gap-4">
-                      <div>
-                        {category && (
-                          <p className="mb-1 text-[11px] tracking-[0.12em] text-[#1C1D1F]/48">
-                            {category.name[locale]}
-                          </p>
-                        )}
-                        <h2 className="font-serif text-[23px] font-normal leading-snug text-[#1C1D1F] transition-colors group-hover:text-[#8E6F3A]">
-                          {name}
-                        </h2>
-                      </div>
-                      <ArrowUpRight
-                        className="mt-1 h-4 w-4 shrink-0 text-[#1C1D1F]/40 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#C9A25E]"
-                        strokeWidth={1.25}
-                      />
-                    </div>
-                    <p className="mt-3 font-sans text-xs tabular-nums tracking-[0.14em] text-[#1C1D1F]/58">
-                      {product.sku}
-                    </p>
-                  </div>
-                </a>
+                  product={product}
+                  category={category}
+                  locale={locale}
+                  onNavigate={onNavigate}
+                />
               );
             })}
           </div>

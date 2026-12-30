@@ -47,9 +47,9 @@ export const INITIAL_CATEGORIES: Category[] = [
     editorialSpan: 'wide',
     seo: {
       slug: 'avize',
-      metaTitle: 'Avize Koleksiyonu | Demirtaş Avize Samsun',
+      metaTitle: 'Avize Koleksiyonu | Demirtaş Aydınlatma Samsun',
       metaDescription: 'Samsun İlkadım showroomumuzda sergilenen mimari avize ve sarkıt aydınlatma tasarımlarını keşfedin.',
-      imageAlt: 'Demirtaş Avize fırçalanmış pirinç üçlü halka avize',
+      imageAlt: 'Demirtaş Aydınlatma fırçalanmış pirinç üçlü halka avize',
     },
   },
   {
@@ -64,7 +64,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     editorialSpan: 'tall',
     seo: {
       slug: 'galeri-boslugu',
-      metaTitle: 'Galeri Boşluğu Aydınlatma | Demirtaş Avize Samsun',
+      metaTitle: 'Galeri Boşluğu Aydınlatma | Demirtaş Aydınlatma Samsun',
       metaDescription: 'Villa merdivenleri ve yüksek tavanlı atriumlar için özel üretim galeri boşluğu avizeleri.',
       imageAlt: 'Koyu antrasit atriumda pirinç tüp galeri boşluğu avizesi',
     },
@@ -81,7 +81,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     editorialSpan: 'standard',
     seo: {
       slug: 'aplik',
-      metaTitle: 'Mimari Aplik Koleksiyonu | Demirtaş Avize Samsun',
+      metaTitle: 'Mimari Aplik Koleksiyonu | Demirtaş Aydınlatma Samsun',
       metaDescription: 'Alabaster ve pirinç duvar aplikleri ile koridor, salon ve yatak başı için yumuşak ışık katmanları.',
       imageAlt: 'Alabaster ve koyu bronz mimari duvar apliği',
     },
@@ -98,8 +98,8 @@ export const INITIAL_CATEGORIES: Category[] = [
     editorialSpan: 'tall',
     seo: {
       slug: 'lambader',
-      metaTitle: 'Lambader Koleksiyonu | Demirtaş Avize Samsun',
-      metaDescription: 'İtalyan minimalist çizgide bronz ve opal cam lambader modelleri — Demirtaş Avize Samsun.',
+      metaTitle: 'Lambader Koleksiyonu | Demirtaş Aydınlatma Samsun',
+      metaDescription: 'İtalyan minimalist çizgide bronz ve opal cam lambader modelleri — Demirtaş Aydınlatma Samsun.',
       imageAlt: 'Koyu bronz ve opal cam küre başlık lambader',
     },
   },
@@ -115,7 +115,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     editorialSpan: 'standard',
     seo: {
       slug: 'abajur',
-      metaTitle: 'Abajur ve Masa Lambası | Demirtaş Avize Samsun',
+      metaTitle: 'Abajur ve Masa Lambası | Demirtaş Aydınlatma Samsun',
       metaDescription: 'Traverten ve fırçalanmış pirinç abajur tasarımları ile sıcak vurgu ışığı.',
       imageAlt: 'Masif traverten gövdeli ve pirinç kubbeli abajur',
     },
@@ -132,7 +132,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     editorialSpan: 'wide',
     seo: {
       slug: 'teknik-aydinlatma',
-      metaTitle: 'Teknik Aydınlatma Sistemleri | Demirtaş Avize Samsun',
+      metaTitle: 'Teknik Aydınlatma Sistemleri | Demirtaş Aydınlatma Samsun',
       metaDescription: 'Mimari projeler için 48V manyetik ray, lineer LED ve kamaşmasız gömme spot çözümleri.',
       imageAlt: '48V manyetik ray ve teknik aydınlatma kesit çizimi',
     },
@@ -163,7 +163,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     createdAt: '2026-02-10',
     seo: {
       slug: 'aurelia-uclu-halka',
-      metaTitle: 'Aurelia Üçlü Halka | Demirtaş Avize Samsun',
+      metaTitle: 'Aurelia Üçlü Halka | Demirtaş Aydınlatma Samsun',
       metaDescription: 'Fırçalanmış pirinç üçlü halka mimari avize. Özel ölçü ve proje talepleri için Samsun showroomumuzu ziyaret edin.',
       imageAlt: 'Aurelia Üçlü Halka pirinç avize',
     },
@@ -191,8 +191,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     createdAt: '2026-02-18',
     seo: {
       slug: 'solare-alabaster-galeri',
-      metaTitle: 'Solare Alabaster Galeri | Demirtaş Avize Samsun',
-      metaDescription: 'İspanyol alabaster taşından anıtsal mimari avize. Demirtaş Avize Samsun showroomunda inceleyin.',
+      metaTitle: 'Solare Alabaster Galeri | Demirtaş Aydınlatma Samsun',
+      metaDescription: 'İspanyol alabaster taşından anıtsal mimari avize. Demirtaş Aydınlatma Samsun showroomunda inceleyin.',
       imageAlt: 'Solare Alabaster iç içe halkalı avize koyu antrasit showroom',
     },
   },
@@ -219,7 +219,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     createdAt: '2026-03-02',
     seo: {
       slug: 'vespera-dikey-selale',
-      metaTitle: 'Vespera Dikey Şelale | Demirtaş Avize Samsun',
+      metaTitle: 'Vespera Dikey Şelale | Demirtaş Aydınlatma Samsun',
       metaDescription: 'Galeri boşluğu ve merdiven kovası için dikey pirinç tüp sarkıt avize kompozisyonu.',
       imageAlt: 'Vespera dikey galeri boşluğu aydınlatması',
     },
@@ -247,7 +247,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     createdAt: '2026-03-05',
     seo: {
       slug: 'monolith-alabaster-aplik',
-      metaTitle: 'Monolith Alabaster Aplik | Demirtaş Avize Samsun',
+      metaTitle: 'Monolith Alabaster Aplik | Demirtaş Aydınlatma Samsun',
       metaDescription: 'Alabaster ve koyu bronz duvar apliği. Koridor, villa ve otel projeleri için zamansız tasarım.',
       imageAlt: 'Monolith alabaster dikey duvar apliği',
     },
@@ -274,7 +274,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     createdAt: '2026-03-11',
     seo: {
       slug: 'arcadia-konsol-lambader',
-      metaTitle: 'Arcadia Konsol Lambader | Demirtaş Avize Samsun',
+      metaTitle: 'Arcadia Konsol Lambader | Demirtaş Aydınlatma Samsun',
       metaDescription: 'Koyu bronz ve fırçalanmış pirinç konsol lambader. Sade İtalyan galeri formu.',
       imageAlt: 'Arcadia konsol kollu bronz ve opal cam lambader',
     },
@@ -302,7 +302,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     createdAt: '2026-03-14',
     seo: {
       slug: 'pietra-traverten-abajur',
-      metaTitle: 'Pietra Traverten Abajur | Demirtaş Avize Samsun',
+      metaTitle: 'Pietra Traverten Abajur | Demirtaş Aydınlatma Samsun',
       metaDescription: 'Doğal traverten kaideli ve fırçalanmış pirinç kubbeli mimari abajur.',
       imageAlt: 'Pietra traverten ve pirinç masa lambası abajur',
     },
@@ -329,7 +329,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     createdAt: '2026-03-19',
     seo: {
       slug: 'linea-48v-manyetik-ray-sistemi',
-      metaTitle: 'Linea 48V Manyetik Ray Sistemi | Demirtaş Avize Samsun',
+      metaTitle: 'Linea 48V Manyetik Ray Sistemi | Demirtaş Aydınlatma Samsun',
       metaDescription: 'Mimari projeler için 48V DC trimless manyetik ray ve modüler LED armatür sistemi.',
       imageAlt: 'Linea 48V manyetik ray teknik kesit çizimi',
     },
@@ -356,7 +356,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     createdAt: '2026-03-22',
     seo: {
       slug: 'ombra-trimless-dark-light-spot',
-      metaTitle: 'Ombra Trimless Dark-Light Spot | Demirtaş Avize Samsun',
+      metaTitle: 'Ombra Trimless Dark-Light Spot | Demirtaş Aydınlatma Samsun',
       metaDescription: 'Kamaşmasız UGR<14 trimless gömme mimari spot armatürü. Samsun teknik aydınlatma.',
       imageAlt: 'Ombra trimless gömme spot teknik çizimi',
     },
@@ -378,7 +378,7 @@ export const PROJECT_HIGHLIGHTS: ProjectHighlight[] = [
   },
   {
     id: 'prj-ilkadim-showroom',
-    title: { tr: 'Demirtaş Avize Galeri Mekanı', en: 'Demirtaş Avize Gallery Showroom' },
+    title: { tr: 'Demirtaş Aydınlatma Galeri Mekanı', en: 'Demirtaş Aydınlatma Gallery Showroom' },
     location: { tr: 'İlkadım, Samsun', en: 'İlkadım, Samsun' },
     category: { tr: 'Showroom & Deneyim Alanı', en: 'Showroom & Experience Space' },
     year: '2025',
@@ -585,7 +585,7 @@ export const UI_COPY: Record<
       kicker: 'Hakkımızda',
       title: 'Samsun’un kalbinde dingin bir ışık galerisi.',
       intro:
-        'Demirtaş Avize, gösterişli kalabalıktan uzak duran, her bir armatürü malzeme dürüstlüğü ve ışık kalitesi üzerinden seçen bir mimari aydınlatma galerisidir.',
+        'Demirtaş Aydınlatma, gösterişli kalabalıktan uzak duran, her bir armatürü malzeme dürüstlüğü ve ışık kalitesi üzerinden seçen bir mimari aydınlatma galerisidir.',
       paragraphs: [
         'İlkadım, Pazar Mahallesi’ndeki showroomumuz; koyu antrasit duvarları, sıcak ceviz nişleri ve gün ışığına yakın 2700K atmosferiyle gerçek bir yaşam alanındaki ışık davranışını gözlemlemeniz için tasarlandı.',
         'Fırçalanmış pirinç, doğal alabaster, traverten ve kamaşmasız 48V teknik sistemleri aynı çatı altında buluşturarak hem bireysel yaşam alanlarına hem de profesyonel mimarlık ofislerine uzun ömürlü çözümler sunuyoruz.',
@@ -623,7 +623,7 @@ export const UI_COPY: Record<
       colNav: 'Menü',
       colShowroom: 'Showroom',
       colHours: 'Ziyaret Saatleri',
-      rights: '© 2026 Demirtaş Avize. Tüm hakları saklıdır.',
+      rights: '© 2026 Demirtaş Aydınlatma. Tüm hakları saklıdır.',
       managementLink: 'Yönetim',
     },
   },
@@ -710,7 +710,7 @@ export const UI_COPY: Record<
       kicker: 'About',
       title: 'A serene gallery of architectural light in Samsun.',
       intro:
-        'Demirtaş Avize rejects crowded retail display in favor of calm architectural curation focused on material integrity and visual comfort.',
+        'Demirtaş Aydınlatma rejects crowded retail display in favor of calm architectural curation focused on material integrity and visual comfort.',
       paragraphs: [
         'Our showroom in Pazar, İlkadım pairs matte anthracite plaster walls with warm walnut alcoves and 2700K daylight ambiance so you can observe how light behaves on natural stone and timber.',
         'Bringing brushed brass, Spanish alabaster, solid travertine, and glare-free 48V technical systems together under one roof, we serve both private residences and architectural practices.',
@@ -748,7 +748,7 @@ export const UI_COPY: Record<
       colNav: 'Menu',
       colShowroom: 'Showroom',
       colHours: 'Hours',
-      rights: '© 2026 Demirtaş Avize. All rights reserved.',
+      rights: '© 2026 Demirtaş Aydınlatma. All rights reserved.',
       managementLink: 'Admin',
     },
   },

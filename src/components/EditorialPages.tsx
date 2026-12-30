@@ -130,7 +130,7 @@ export const AboutPage: React.FC<EditorialPageProps> = ({ locale, onNavigate }) 
             <div className="aspect-[4/3] overflow-hidden border border-[#1C1D1F]/12 bg-[#1C1D1F]">
               <SafeImage
                 src={ASSETS.heroChandelier}
-                alt="Demirtaş Avize Showroom"
+                alt="Demirtaş Aydınlatma Showroom"
                 tone="dark"
                 className="h-full w-full object-cover"
               />
@@ -240,7 +240,7 @@ export const ContactPage: React.FC<EditorialPageProps> = ({ locale }) => {
             <div className="aspect-[4/3] overflow-hidden border border-[#EDEBE6]/12 bg-[#1C1D1F]">
               <SafeImage
                 src={ASSETS.abajurTravertine}
-                alt="Demirtaş Avize Showroom — İlkadım Samsun"
+                alt="Demirtaş Aydınlatma Showroom — İlkadım Samsun"
                 tone="light"
                 className="h-full w-full object-cover"
               />

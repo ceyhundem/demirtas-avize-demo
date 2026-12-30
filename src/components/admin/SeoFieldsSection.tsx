@@ -107,13 +107,13 @@ export const SeoFieldsSection: React.FC<SeoFieldsSectionProps> = ({
           type="text"
           value={seo.imageAlt}
           onChange={(e) => onChange({ ...seo, imageAlt: e.target.value })}
-          placeholder={`${sourceNameTr || 'Ürün'} — Demirtaş Avize`}
+          placeholder={`${sourceNameTr || 'Ürün'} — Demirtaş Aydınlatma`}
           className="w-full border border-[#1C1D1F]/20 bg-white px-3.5 py-2.5 text-sm text-[#1C1D1F] transition-colors focus:border-[#C9A25E] focus:outline-none"
         />
       </div>
 
       {/* Minimal Search Snippet Preview */}
-      <div className="border border-[#1C1D1F]/12 bg-[#F5F3EF] p-4">
+      <div className="border border-[#E5E5E2] bg-[#F4F4F2] p-4">
         <p className="mb-1 text-[10px] tracking-[0.14em] text-[#1C1D1F]/45">
           ARAMA SONUCU ÖNİZLEMESİ
         </p>
@@ -121,11 +121,11 @@ export const SeoFieldsSection: React.FC<SeoFieldsSectionProps> = ({
           {seo.metaTitle.trim() || suggestedTitle}
         </p>
         <p className="mt-0.5 truncate text-[11px] text-[#8E6F3A]">
-          demirtasavize.com/{seo.slug || slugify(sourceNameTr) || 'ornek'}
+          demirtasaydinlatma.com/{seo.slug || slugify(sourceNameTr) || 'ornek'}
         </p>
         <p className="mt-1 line-clamp-2 text-xs text-[#1C1D1F]/65">
           {seo.metaDescription.trim() ||
-            'Demirtaş Avize — Pazar, 55070 İlkadım / Samsun mimari aydınlatma showroom ve kataloğu.'}
+            'Demirtaş Aydınlatma — Pazar, 55070 İlkadım / Samsun mimari aydınlatma showroom ve kataloğu.'}
         </p>
       </div>
     </div>

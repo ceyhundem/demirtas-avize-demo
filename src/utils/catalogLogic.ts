@@ -48,8 +48,8 @@ export function buildWhatsAppUrl(
 
   const message =
     locale === 'tr'
-      ? `Merhaba Demirtaş Avize, "${cleanName}" (${cleanSku}) modeli hakkında teklif ve detaylı bilgi almak istiyorum.`
-      : `Hello Demirtaş Avize, I would like to request a quote and further information regarding "${cleanName}" (${cleanSku}).`;
+      ? `Merhaba Demirtaş Aydınlatma, "${cleanName}" (${cleanSku}) modeli hakkında teklif ve detaylı bilgi almak istiyorum.`
+      : `Hello Demirtaş Aydınlatma, I would like to request a quote and further information regarding "${cleanName}" (${cleanSku}).`;
 
   return `https://wa.me/${BRAND_CONTACT.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
@@ -57,8 +57,8 @@ export function buildWhatsAppUrl(
 export function buildGeneralWhatsAppUrl(locale: Locale): string {
   const message =
     locale === 'tr'
-      ? 'Merhaba Demirtaş Avize, mimari aydınlatma koleksiyonunuz ve proje çözümleriniz hakkında bilgi almak istiyorum.'
-      : 'Hello Demirtaş Avize, I would like to inquire about your architectural lighting collection and project solutions.';
+      ? 'Merhaba Demirtaş Aydınlatma, mimari aydınlatma koleksiyonunuz ve proje çözümleriniz hakkında bilgi almak istiyorum.'
+      : 'Hello Demirtaş Aydınlatma, I would like to inquire about your architectural lighting collection and project solutions.';
   return `https://wa.me/${BRAND_CONTACT.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
@@ -222,4 +222,106 @@ export function getEffectiveImageAlt(
 ): string {
   const cleaned = imageAlt.trim();
   return cleaned || `${fallbackName} — ${BRAND_CONTACT.brandName}`;
+}
+
+export function isBlueprintMedia(src?: string | null): boolean {
+  if (!src) return false;
+  return src.trim().startsWith('blueprint:');
+}
+
+export function resolveProductHoverImage(
+  product: Pick<Product, 'coverImage' | 'hoverImage'>
+): string | null {
+  const hover = product.hoverImage?.trim();
+  if (!hover) return null;
+  if (hover === product.coverImage.trim()) return null;
+  if (isBlueprintMedia(hover)) return null;
+  return hover;
+}
+
+export interface CatalogMetrics {
+  totalProducts: number;
+  activeCategories: number;
+  seoCompletedProducts: number;
+  totalImages: number;
+  seoCompletionRatio: string;
+}
+
+export function calculateCatalogMetrics(
+  categories: Category[],
+  products: Product[]
+): CatalogMetrics {
+  const totalProducts = products.length;
+  const activeCategories = categories.length;
+  const seoCompletedProducts = products.filter(
+    (p) => Boolean(p.seo.metaTitle.trim()) && Boolean(p.seo.metaDescription.trim())
+  ).length;
+  const totalImages = products.reduce(
+    (sum, p) =>
+      sum +
+      (p.coverImage ? 1 : 0) +
+      (p.hoverImage?.trim() ? 1 : 0) +
+      p.galleryImages.filter(Boolean).length,
+    0
+  );
+
+  return {
+    totalProducts,
+    activeCategories,
+    seoCompletedProducts,
+    totalImages,
+    seoCompletionRatio: `${seoCompletedProducts} / ${totalProducts}`,
+  };
+}
+
+export interface SeoAuditItem {
+  id: string;
+  kind: 'product' | 'category';
+  nameTr: string;
+  slug: string;
+  sku?: string;
+  hasMetaTitle: boolean;
+  hasMetaDescription: boolean;
+  hasImageAlt: boolean;
+  complete: boolean;
+}
+
+export function buildSeoAuditItems(
+  categories: Category[],
+  products: Product[]
+): SeoAuditItem[] {
+  const productItems: SeoAuditItem[] = products.map((p) => {
+    const hasMetaTitle = Boolean(p.seo.metaTitle.trim());
+    const hasMetaDescription = Boolean(p.seo.metaDescription.trim());
+    const hasImageAlt = Boolean(p.seo.imageAlt.trim());
+    return {
+      id: p.id,
+      kind: 'product',
+      nameTr: p.name.tr,
+      slug: p.seo.slug,
+      sku: p.sku,
+      hasMetaTitle,
+      hasMetaDescription,
+      hasImageAlt,
+      complete: hasMetaTitle && hasMetaDescription && hasImageAlt,
+    };
+  });
+
+  const categoryItems: SeoAuditItem[] = sortCategories(categories).map((c) => {
+    const hasMetaTitle = Boolean(c.seo.metaTitle.trim());
+    const hasMetaDescription = Boolean(c.seo.metaDescription.trim());
+    const hasImageAlt = Boolean(c.seo.imageAlt.trim());
+    return {
+      id: c.id,
+      kind: 'category',
+      nameTr: c.name.tr,
+      slug: c.seo.slug,
+      hasMetaTitle,
+      hasMetaDescription,
+      hasImageAlt,
+      complete: hasMetaTitle && hasMetaDescription && hasImageAlt,
+    };
+  });
+
+  return [...productItems, ...categoryItems];
 }

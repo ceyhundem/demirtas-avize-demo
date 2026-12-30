@@ -57,8 +57,8 @@ export const HomePage: React.FC<HomePageProps> = ({
           src={ASSETS.heroChandelier}
           alt={
             locale === 'tr'
-              ? 'Demirtaş Avize koyu antrasit showroom ve alabaster halka avize'
-              : 'Demirtaş Avize dark anthracite showroom with alabaster ring chandelier'
+              ? 'Demirtaş Aydınlatma koyu antrasit showroom ve alabaster halka avize'
+              : 'Demirtaş Aydınlatma dark anthracite showroom with alabaster ring chandelier'
           }
           loading="eager"
           referrerPolicy="no-referrer"

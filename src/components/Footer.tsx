@@ -121,16 +121,9 @@ export const Footer: React.FC<FooterProps> = ({ locale, onNavigate }) => {
           </div>
         </div>
 
-        {/* Bottom hairline copyright & discreet admin link */}
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#EDEBE6]/10 pt-8 text-xs text-[#EDEBE6]/50 sm:flex-row sm:items-center">
+        {/* Bottom hairline copyright (admin access hidden from public footer) */}
+        <div className="mt-14 border-t border-[#EDEBE6]/10 pt-8 text-xs text-[#EDEBE6]/50">
           <p>{copy.footer.rights}</p>
-          <a
-            href="/admin"
-            onClick={(e) => handleLink(e, '/admin')}
-            className="tracking-[0.08em] text-[#EDEBE6]/45 transition-colors hover:text-[#C9A25E]"
-          >
-            {copy.footer.managementLink}
-          </a>
         </div>
       </div>
     </footer>

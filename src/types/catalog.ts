@@ -39,6 +39,7 @@ export interface Product {
   name: LocalizedText;
   shortDescription: LocalizedText;
   coverImage: string;
+  hoverImage?: string;
   galleryImages: string[];
   specs: ProductSpecs;
   seo: SeoMetadata;
@@ -61,14 +62,22 @@ export interface CatalogState {
   products: Product[];
 }
 
+export interface ActivityLogEntry {
+  id: string;
+  action: 'product_added' | 'product_updated' | 'product_deleted' | 'category_added' | 'category_updated' | 'category_deleted' | 'category_reordered' | 'catalog_reset';
+  label: string;
+  detail?: string;
+  timestamp: string;
+}
+
 export interface ValidationResult {
   valid: boolean;
   errors: Record<string, string>;
 }
 
 export const BRAND_CONTACT = {
-  brandName: 'Demirtaş Avize',
-  wordmark: 'DEMİRTAŞ AVİZE',
+  brandName: 'Demirtaş Aydınlatma',
+  wordmark: 'DEMİRTAŞ AYDINLATMA',
   address: 'Pazar, 55070 İlkadım / Samsun, Türkiye',
   shortAddress: 'Pazar, 55070 İlkadım/Samsun',
   phoneDisplay: '+90 543 212 82 38',
@@ -78,5 +87,5 @@ export const BRAND_CONTACT = {
   hoursEn: 'Daily / Weekdays & Saturday — Closes 19:00',
   hoursShortTr: 'Kapanış: 19:00',
   hoursShortEn: 'Closes: 19:00',
-  email: 'info@demirtasavize.com',
+  email: 'info@demirtasaydinlatma.com',
 } as const;
