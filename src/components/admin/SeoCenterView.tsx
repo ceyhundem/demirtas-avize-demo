@@ -53,35 +53,38 @@ export const SeoCenterView: React.FC<SeoCenterViewProps> = ({
     <div className="space-y-6">
       {/* Summary Strip */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div className="border border-[#E5E5E2] bg-white p-5">
-          <p className="text-xs text-[#1C1D1F]/60">Tamamlanan</p>
-          <p className="mt-2 text-2xl font-medium tabular-nums text-[#1C1D1F]">
-            {summary.complete} / {auditItems.length}
+        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
+          <p className="text-xs font-medium text-slate-500">Tamamlanan</p>
+          <p className="mt-2 text-2xl font-semibold tabular-nums text-emerald-700">
+            {summary.complete}
+            <span className="ml-1 text-base font-normal text-slate-400">
+              / {auditItems.length}
+            </span>
           </p>
         </div>
-        <div className="border border-[#E5E5E2] bg-white p-5">
-          <p className="text-xs text-[#1C1D1F]/60">Eksik Meta Başlık</p>
-          <p className="mt-2 text-2xl font-medium tabular-nums text-[#1C1D1F]">
+        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
+          <p className="text-xs font-medium text-slate-500">Eksik Meta Başlık</p>
+          <p className="mt-2 text-2xl font-semibold tabular-nums text-slate-900">
             {summary.missingTitle}
           </p>
         </div>
-        <div className="border border-[#E5E5E2] bg-white p-5">
-          <p className="text-xs text-[#1C1D1F]/60">Eksik Meta Açıklama</p>
-          <p className="mt-2 text-2xl font-medium tabular-nums text-[#1C1D1F]">
+        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
+          <p className="text-xs font-medium text-slate-500">Eksik Meta Açıklama</p>
+          <p className="mt-2 text-2xl font-semibold tabular-nums text-slate-900">
             {summary.missingDesc}
           </p>
         </div>
-        <div className="border border-[#E5E5E2] bg-white p-5">
-          <p className="text-xs text-[#1C1D1F]/60">Eksik Görsel Alt Metni</p>
-          <p className="mt-2 text-2xl font-medium tabular-nums text-[#1C1D1F]">
+        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
+          <p className="text-xs font-medium text-slate-500">Eksik Görsel Alt Metni</p>
+          <p className="mt-2 text-2xl font-semibold tabular-nums text-slate-900">
             {summary.missingAlt}
           </p>
         </div>
       </div>
 
       {/* Filter Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border border-[#E5E5E2] bg-white px-5 py-3">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-3 shadow-sm">
+        <div className="inline-flex flex-wrap items-center gap-1 rounded-full bg-[#F1F3F5] p-1">
           {(
             [
               { id: 'all', label: `Tümü (${auditItems.length})` },
@@ -96,26 +99,26 @@ export const SeoCenterView: React.FC<SeoCenterViewProps> = ({
               key={btn.id}
               type="button"
               onClick={() => setFilter(btn.id)}
-              className={`px-3 py-1.5 text-xs transition-colors ${
+              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
                 filter === btn.id
-                  ? 'bg-[#161616] text-[#EDEBE6]'
-                  : 'bg-[#F4F4F2] text-[#1C1D1F]/70 hover:text-[#1C1D1F]'
+                  ? 'bg-white text-slate-900 shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               {btn.label}
             </button>
           ))}
         </div>
-        <p className="text-xs text-[#1C1D1F]/50">
+        <p className="text-xs text-slate-500">
           Düzenle butonuna tıklayarak ilgili kaydın SEO Ayarları sekmesine doğrudan geçebilirsiniz.
         </p>
       </div>
 
       {/* Audit Table */}
-      <div className="overflow-x-auto border border-[#E5E5E2] bg-white">
+      <div className="overflow-x-auto rounded-2xl border border-[#E5E7EB] bg-white shadow-sm">
         <table className="w-full min-w-[740px] border-collapse text-left">
           <thead>
-            <tr className="border-b border-[#E5E5E2] bg-[#F4F4F2]/70 text-[11px] font-medium tracking-[0.08em] text-[#1C1D1F]/60">
+            <tr className="border-b border-[#E5E7EB] bg-[#F8F9FA] text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500">
               <th className="px-5 py-3.5">Kayıt Adı</th>
               <th className="px-4 py-3.5">Tür</th>
               <th className="px-4 py-3.5">URL Slug</th>
@@ -125,56 +128,58 @@ export const SeoCenterView: React.FC<SeoCenterViewProps> = ({
               <th className="px-5 py-3.5 text-right">İşlem</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#E5E5E2] text-sm">
+          <tbody className="divide-y divide-[#F1F3F5] text-sm">
             {filtered.map((item) => (
-              <tr key={`${item.kind}-${item.id}`} className="hover:bg-[#F4F4F2]/45">
+              <tr key={`${item.kind}-${item.id}`} className="transition-colors hover:bg-[#F8F9FA]">
                 <td className="px-5 py-3.5">
-                  <p className="font-medium text-[#1C1D1F]">{item.nameTr}</p>
+                  <p className="font-medium text-slate-900">{item.nameTr}</p>
                   {item.sku && (
-                    <p className="tabular-nums text-[11px] text-[#1C1D1F]/50">{item.sku}</p>
+                    <p className="font-mono tabular-nums text-[11px] text-slate-400">{item.sku}</p>
                   )}
                 </td>
-                <td className="px-4 py-3.5 text-xs text-[#1C1D1F]/65">
-                  {item.kind === 'product' ? 'Ürün' : 'Kategori'}
+                <td className="px-4 py-3.5">
+                  <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
+                    {item.kind === 'product' ? 'Ürün' : 'Kategori'}
+                  </span>
                 </td>
-                <td className="px-4 py-3.5 font-mono text-xs text-[#1C1D1F]/65">
+                <td className="px-4 py-3.5 font-mono text-xs text-slate-500">
                   /{item.slug}
                 </td>
                 <td className="px-4 py-3.5 text-center">
                   {item.hasMetaTitle ? (
-                    <span className="inline-flex items-center gap-1 text-xs text-[#1C1D1F]/80">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-[#8E6F3A]" strokeWidth={1.5} />
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700">
+                      <CheckCircle2 className="h-3 w-3" strokeWidth={2} />
                       <span>Tamam</span>
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 text-xs text-[#9B2C2C]">
-                      <AlertCircle className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-0.5 text-[11px] font-medium text-rose-700">
+                      <AlertCircle className="h-3 w-3" strokeWidth={2} />
                       <span>Eksik</span>
                     </span>
                   )}
                 </td>
                 <td className="px-4 py-3.5 text-center">
                   {item.hasMetaDescription ? (
-                    <span className="inline-flex items-center gap-1 text-xs text-[#1C1D1F]/80">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-[#8E6F3A]" strokeWidth={1.5} />
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700">
+                      <CheckCircle2 className="h-3 w-3" strokeWidth={2} />
                       <span>Tamam</span>
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 text-xs text-[#9B2C2C]">
-                      <AlertCircle className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-0.5 text-[11px] font-medium text-rose-700">
+                      <AlertCircle className="h-3 w-3" strokeWidth={2} />
                       <span>Eksik</span>
                     </span>
                   )}
                 </td>
                 <td className="px-4 py-3.5 text-center">
                   {item.hasImageAlt ? (
-                    <span className="inline-flex items-center gap-1 text-xs text-[#1C1D1F]/80">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-[#8E6F3A]" strokeWidth={1.5} />
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700">
+                      <CheckCircle2 className="h-3 w-3" strokeWidth={2} />
                       <span>Tamam</span>
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 text-xs text-[#9B2C2C]">
-                      <AlertCircle className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-0.5 text-[11px] font-medium text-rose-700">
+                      <AlertCircle className="h-3 w-3" strokeWidth={2} />
                       <span>Eksik</span>
                     </span>
                   )}
@@ -183,9 +188,9 @@ export const SeoCenterView: React.FC<SeoCenterViewProps> = ({
                   <button
                     type="button"
                     onClick={() => handleEdit(item)}
-                    className="inline-flex h-8 items-center gap-1.5 border border-[#E5E5E2] bg-white px-3 text-xs text-[#1C1D1F] transition-colors hover:border-[#C9A25E] hover:text-[#8E6F3A]"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:border-amber-300 hover:bg-amber-50/70 hover:text-slate-900"
                   >
-                    <Edit3 className="h-3 w-3" strokeWidth={1.35} />
+                    <Edit3 className="h-3 w-3" strokeWidth={1.75} />
                     <span>SEO Düzenle</span>
                   </button>
                 </td>
@@ -193,7 +198,7 @@ export const SeoCenterView: React.FC<SeoCenterViewProps> = ({
             ))}
             {filtered.length === 0 && (
               <tr>
-                <td colSpan={7} className="px-6 py-12 text-center text-sm text-[#1C1D1F]/55">
+                <td colSpan={7} className="px-6 py-12 text-center text-sm text-slate-500">
                   Bu filtreye uygun kayıt bulunamadı.
                 </td>
               </tr>

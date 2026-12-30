@@ -580,93 +580,115 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
   /* -------------------- SIDEBAR CONTENT -------------------- */
   const renderSidebarNav = () => (
-    <div className="flex h-full flex-col bg-[#161616] text-[#EDEBE6]">
+    <div className="flex h-full flex-col bg-[#0F1115] text-slate-200 border-r border-white/[0.06]">
       {/* Brand header */}
-      <div className="flex items-center justify-between border-b border-[#EDEBE6]/10 px-6 py-5">
+      <div className="flex items-center justify-between border-b border-white/[0.07] px-5 py-5">
         <a
           href="/"
           onClick={(e) => {
             e.preventDefault();
             onNavigate('/');
           }}
-          className="group block"
+          className="group flex items-center gap-3 min-w-0"
         >
-          <span className="block font-serif text-[17px] leading-snug tracking-[0.14em] text-[#EDEBE6] transition-colors group-hover:text-[#C9A25E]">
-            {BRAND_CONTACT.wordmark}
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-xs font-bold tracking-tight text-[#0F1115] shadow-sm shadow-amber-500/20">
+            DA
           </span>
-          <span className="mt-1 inline-block border border-[#C9A25E]/40 bg-[#C9A25E]/10 px-1.5 py-0.5 text-[10px] font-medium tracking-[0.12em] text-[#C9A25E]">
-            YÖNETİM
-          </span>
+          <div className="min-w-0">
+            <span className="block truncate text-[13px] font-semibold tracking-tight text-white transition-colors group-hover:text-amber-400">
+              {BRAND_CONTACT.brandName}
+            </span>
+            <span className="mt-0.5 inline-flex items-center rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-medium text-amber-400">
+              Yönetim
+            </span>
+          </div>
         </a>
 
         <button
           type="button"
           onClick={() => setSidebarOpen(false)}
           aria-label="Menüyü kapat"
-          className="text-[#EDEBE6]/60 hover:text-[#EDEBE6] lg:hidden"
+          className="rounded-lg p-1.5 text-slate-400 hover:bg-white/[0.06] hover:text-white lg:hidden"
         >
-          <X className="h-5 w-5" strokeWidth={1.35} />
+          <X className="h-4.5 w-4.5" strokeWidth={1.75} />
         </button>
       </div>
 
       {/* Grouped Navigation */}
-      <nav aria-label="Yönetim Menüsü" className="flex-1 space-y-7 overflow-y-auto px-4 py-6">
+      <nav aria-label="Yönetim Menüsü" className="flex-1 space-y-6 overflow-y-auto px-3.5 py-5">
         {/* GENEL */}
         <div>
-          <p className="mb-2 px-3 text-[10px] font-medium tracking-[0.16em] text-[#EDEBE6]/42">
-            GENEL
+          <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+            Genel
           </p>
           <button
             type="button"
             onClick={() => switchSection('overview')}
-            className={`flex w-full items-center gap-3 px-3 py-2.5 text-[13px] transition-colors ${
+            className={`group flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium transition-all ${
               section === 'overview'
-                ? 'bg-[#C9A25E]/15 text-[#C9A25E] font-medium'
-                : 'text-[#EDEBE6]/76 hover:bg-[#EDEBE6]/5 hover:text-[#EDEBE6]'
+                ? 'bg-amber-500/15 text-amber-400 shadow-xs'
+                : 'text-slate-400 hover:bg-white/[0.05] hover:text-white'
             }`}
           >
-            <LayoutDashboard className="h-4 w-4 shrink-0" strokeWidth={1.35} />
-            <span>Genel Bakış</span>
+            <LayoutDashboard className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+            <span className="flex-1 text-left">Genel Bakış</span>
+            {section === 'overview' && (
+              <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+            )}
           </button>
         </div>
 
         {/* KATALOG */}
         <div>
-          <p className="mb-2 px-3 text-[10px] font-medium tracking-[0.16em] text-[#EDEBE6]/42">
-            KATALOG
+          <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+            Katalog
           </p>
           <div className="space-y-1">
             <button
               type="button"
               onClick={() => switchSection('products')}
-              className={`flex w-full items-center justify-between px-3 py-2.5 text-[13px] transition-colors ${
+              className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-[13px] font-medium transition-all ${
                 section === 'products'
-                  ? 'bg-[#C9A25E]/15 text-[#C9A25E] font-medium'
-                  : 'text-[#EDEBE6]/76 hover:bg-[#EDEBE6]/5 hover:text-[#EDEBE6]'
+                  ? 'bg-amber-500/15 text-amber-400 shadow-xs'
+                  : 'text-slate-400 hover:bg-white/[0.05] hover:text-white'
               }`}
             >
-              <span className="flex items-center gap-3">
-                <Package className="h-4 w-4 shrink-0" strokeWidth={1.35} />
+              <span className="flex items-center gap-2.5">
+                <Package className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                 <span>Ürünler</span>
               </span>
-              <span className="tabular-nums text-[11px] opacity-65">{products.length}</span>
+              <span
+                className={`rounded-full px-2 py-0.5 tabular-nums text-[10px] font-semibold ${
+                  section === 'products'
+                    ? 'bg-amber-400/20 text-amber-300'
+                    : 'bg-white/[0.06] text-slate-400'
+                }`}
+              >
+                {products.length}
+              </span>
             </button>
 
             {canManageCategories && (
               <button
                 type="button"
                 onClick={() => switchSection('categories')}
-                className={`flex w-full items-center justify-between px-3 py-2.5 text-[13px] transition-colors ${
+                className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-[13px] font-medium transition-all ${
                   section === 'categories'
-                    ? 'bg-[#C9A25E]/15 text-[#C9A25E] font-medium'
-                    : 'text-[#EDEBE6]/76 hover:bg-[#EDEBE6]/5 hover:text-[#EDEBE6]'
+                    ? 'bg-amber-500/15 text-amber-400 shadow-xs'
+                    : 'text-slate-400 hover:bg-white/[0.05] hover:text-white'
                 }`}
               >
-                <span className="flex items-center gap-3">
-                  <FolderTree className="h-4 w-4 shrink-0" strokeWidth={1.35} />
+                <span className="flex items-center gap-2.5">
+                  <FolderTree className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                   <span>Kategoriler</span>
                 </span>
-                <span className="tabular-nums text-[11px] opacity-65">
+                <span
+                  className={`rounded-full px-2 py-0.5 tabular-nums text-[10px] font-semibold ${
+                    section === 'categories'
+                      ? 'bg-amber-400/20 text-amber-300'
+                      : 'bg-white/[0.06] text-slate-400'
+                  }`}
+                >
                   {sortedCategories.length}
                 </span>
               </button>
@@ -676,9 +698,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               <button
                 type="button"
                 onClick={openNewProduct}
-                className="flex w-full items-center gap-3 px-3 py-2.5 text-[13px] text-[#EDEBE6]/76 transition-colors hover:bg-[#EDEBE6]/5 hover:text-[#C9A25E]"
+                className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium text-slate-400 transition-all hover:bg-white/[0.05] hover:text-amber-400"
               >
-                <PlusCircle className="h-4 w-4 shrink-0" strokeWidth={1.35} />
+                <PlusCircle className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                 <span>Yeni Ürün Ekle</span>
               </button>
             )}
@@ -688,20 +710,23 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         {/* OPTİMİZASYON */}
         {canManageSeo && (
           <div>
-            <p className="mb-2 px-3 text-[10px] font-medium tracking-[0.16em] text-[#EDEBE6]/42">
-              OPTİMİZASYON
+            <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+              Optimizasyon
             </p>
             <button
               type="button"
               onClick={() => switchSection('seo')}
-              className={`flex w-full items-center gap-3 px-3 py-2.5 text-[13px] transition-colors ${
+              className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium transition-all ${
                 section === 'seo'
-                  ? 'bg-[#C9A25E]/15 text-[#C9A25E] font-medium'
-                  : 'text-[#EDEBE6]/76 hover:bg-[#EDEBE6]/5 hover:text-[#EDEBE6]'
+                  ? 'bg-amber-500/15 text-amber-400 shadow-xs'
+                  : 'text-slate-400 hover:bg-white/[0.05] hover:text-white'
               }`}
             >
-              <Sparkles className="h-4 w-4 shrink-0" strokeWidth={1.35} />
-              <span>SEO Merkezi</span>
+              <Sparkles className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+              <span className="flex-1 text-left">SEO Merkezi</span>
+              {section === 'seo' && (
+                <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+              )}
             </button>
           </div>
         )}
@@ -709,55 +734,65 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         {/* SİSTEM */}
         {isSuperAdmin && (
           <div>
-            <p className="mb-2 px-3 text-[10px] font-medium tracking-[0.16em] text-[#EDEBE6]/42">
-              SİSTEM
+            <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+              Sistem
             </p>
             <button
               type="button"
               onClick={() => switchSection('users')}
-              className={`flex w-full items-center justify-between px-3 py-2.5 text-[13px] transition-colors ${
+              className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-[13px] font-medium transition-all ${
                 section === 'users'
-                  ? 'bg-[#C9A25E]/15 text-[#C9A25E] font-medium'
-                  : 'text-[#EDEBE6]/76 hover:bg-[#EDEBE6]/5 hover:text-[#EDEBE6]'
+                  ? 'bg-amber-500/15 text-amber-400 shadow-xs'
+                  : 'text-slate-400 hover:bg-white/[0.05] hover:text-white'
               }`}
             >
-              <span className="flex items-center gap-3">
-                <Users className="h-4 w-4 shrink-0" strokeWidth={1.35} />
+              <span className="flex items-center gap-2.5">
+                <Users className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                 <span>Kullanıcılar &amp; Yetkiler</span>
               </span>
-              <span className="tabular-nums text-[11px] opacity-65">{users.length}</span>
+              <span
+                className={`rounded-full px-2 py-0.5 tabular-nums text-[10px] font-semibold ${
+                  section === 'users'
+                    ? 'bg-amber-400/20 text-amber-300'
+                    : 'bg-white/[0.06] text-slate-400'
+                }`}
+              >
+                {users.length}
+              </span>
             </button>
           </div>
         )}
       </nav>
 
       {/* Bottom Pinned Links */}
-      <div className="space-y-1 border-t border-[#EDEBE6]/10 px-4 py-4">
+      <div className="space-y-1 border-t border-white/[0.07] px-3.5 py-4">
         <a
           href="/"
           onClick={(e) => {
             e.preventDefault();
             onNavigate('/');
           }}
-          className="flex w-full items-center gap-3 px-3 py-2.5 text-[13px] text-[#EDEBE6]/76 transition-colors hover:bg-[#EDEBE6]/5 hover:text-[#EDEBE6]"
+          className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium text-slate-400 transition-colors hover:bg-white/[0.05] hover:text-white"
         >
-          <ExternalLink className="h-4 w-4 shrink-0" strokeWidth={1.35} />
+          <ExternalLink className="h-4 w-4 shrink-0" strokeWidth={1.75} />
           <span>Siteyi Görüntüle</span>
         </a>
         <button
           type="button"
           onClick={onLogout}
-          className="flex w-full items-center gap-3 px-3 py-2.5 text-[13px] text-[#EDEBE6]/58 transition-colors hover:bg-[#EDEBE6]/5 hover:text-[#C9A25E]"
+          className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium text-slate-400 transition-colors hover:bg-rose-500/10 hover:text-rose-400"
         >
-          <LogOut className="h-4 w-4 shrink-0" strokeWidth={1.35} />
+          <LogOut className="h-4 w-4 shrink-0" strokeWidth={1.75} />
           <span>Çıkış Yap</span>
         </button>
       </div>
     </div>
   );
 
+  const profileInitial = currentUser.fullName.trim().charAt(0).toUpperCase() || 'A';
+
   return (
-    <div className="flex min-h-screen bg-[#F4F4F2] text-[#1C1D1F]">
+    <div className="admin-modern flex min-h-screen bg-[#F8F9FA] font-sans text-slate-900">
       {/* Fixed Desktop Sidebar */}
       <aside className="hidden w-[264px] shrink-0 lg:sticky lg:top-0 lg:block lg:h-screen">
         {renderSidebarNav()}
@@ -767,11 +802,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-black/60"
+            className="fixed inset-0 bg-[#0F1115]/60 backdrop-blur-xs"
             onClick={() => setSidebarOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative z-10 h-full w-[264px] max-w-[82vw]">
+          <aside className="relative z-10 h-full w-[264px] max-w-[82vw] shadow-2xl">
             {renderSidebarNav()}
           </aside>
         </div>
@@ -779,44 +814,48 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Top Header Bar */}
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[#E5E5E2] bg-white px-5 md:h-[70px] lg:px-8">
+        {/* Top Glassmorphic Header Bar */}
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[#E5E7EB]/90 bg-white/80 px-5 backdrop-blur-md md:h-[68px] lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label="Yönetim menüsünü aç"
-              className="flex h-9 w-9 items-center justify-center border border-[#E5E5E2] text-[#1C1D1F] lg:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white text-slate-700 hover:bg-slate-50 lg:hidden"
             >
-              <Menu className="h-4 w-4" strokeWidth={1.35} />
+              <Menu className="h-4 w-4" strokeWidth={1.75} />
             </button>
-            <h1 className="truncate font-sans text-lg font-medium tracking-tight text-[#1C1D1F] md:text-xl">
+            <h1 className="truncate text-lg font-semibold tracking-tight text-slate-900 md:text-xl">
               {SECTION_TITLES[section]}
             </h1>
             {statusNotice && (
               <span
                 role="status"
-                className="hidden border border-[#C9A25E]/40 bg-[#C9A25E]/10 px-2.5 py-1 text-[11px] font-medium text-[#8E6F3A] md:inline-block"
+                className="hidden items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-medium text-emerald-700 md:inline-flex"
               >
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 {statusNotice}
               </span>
             )}
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex shrink-0 items-center gap-3">
             {canManageProducts && (
               <button
                 type="button"
                 onClick={openNewProduct}
-                className="inline-flex min-h-[38px] items-center gap-2 border border-[#161616] bg-[#161616] px-4 py-2 text-xs font-medium tracking-[0.04em] text-[#EDEBE6] transition-colors hover:border-[#C9A25E] hover:bg-[#C9A25E] hover:text-[#161616] whitespace-nowrap"
+                className="inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[#0F1115] px-4 py-2 text-xs font-medium text-white shadow-sm transition-colors hover:bg-amber-500 hover:text-[#0F1115] whitespace-nowrap"
               >
-                <Plus className="h-3.5 w-3.5" strokeWidth={1.5} />
+                <Plus className="h-3.5 w-3.5" strokeWidth={2} />
                 <span>Yeni Ürün Ekle</span>
               </button>
             )}
 
-            <div className="hidden items-center border border-[#E5E5E2] bg-[#F4F4F2] px-3 py-1.5 text-xs font-medium text-[#1C1D1F] sm:flex whitespace-nowrap">
-              {formatProfilePill(currentUser)}
+            <div className="hidden items-center gap-2 rounded-full border border-[#E5E7EB] bg-white py-1 pl-1.5 pr-3 text-xs font-medium text-slate-700 shadow-xs sm:flex whitespace-nowrap">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-100 text-[10px] font-bold text-amber-800">
+                {profileInitial}
+              </span>
+              <span>{formatProfilePill(currentUser)}</span>
             </div>
           </div>
         </header>
@@ -861,13 +900,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           {section === 'categories' && canManageCategories && (
             <div className="space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <p className="text-sm text-[#1C1D1F]/62">
+                <p className="text-sm text-slate-500">
                   Kategorileri yukarı/aşağı taşıyarak vitrin sıralamasını belirleyin.
                 </p>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2.5">
                   {confirmReset ? (
-                    <div className="flex items-center gap-2 border border-[#9B2C2C]/40 bg-white px-3 py-1.5 text-xs">
-                      <span className="text-[#1C1D1F]/80">Örnek veriye dönülsün mü?</span>
+                    <div className="flex items-center gap-2.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs">
+                      <span className="text-rose-900">Örnek veriye dönülsün mü?</span>
                       <button
                         type="button"
                         onClick={() => {
@@ -876,14 +915,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           pushActivity('catalog_reset', 'Varsayılan katalog verileri yüklendi');
                           showNotice('Varsayılan veriler yüklendi.');
                         }}
-                        className="font-medium text-[#9B2C2C] hover:underline"
+                        className="font-semibold text-rose-700 hover:underline"
                       >
                         Evet
                       </button>
                       <button
                         type="button"
                         onClick={() => setConfirmReset(false)}
-                        className="text-[#1C1D1F]/55 hover:underline"
+                        className="text-slate-600 hover:underline"
                       >
                         Vazgeç
                       </button>
@@ -892,9 +931,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     <button
                       type="button"
                       onClick={() => setConfirmReset(true)}
-                      className="inline-flex min-h-[38px] items-center gap-1.5 border border-[#E5E5E2] bg-white px-3.5 text-xs text-[#1C1D1F]/72 transition-colors hover:border-[#1C1D1F]/40 hover:text-[#1C1D1F]"
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3.5 text-xs font-medium text-slate-700 shadow-xs transition-colors hover:bg-slate-50"
                     >
-                      <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.35} />
+                      <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
                       <span>Varsayılanlara Sıfırla</span>
                     </button>
                   )}
@@ -902,36 +941,36 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   <button
                     type="button"
                     onClick={openNewCategory}
-                    className="inline-flex min-h-[38px] items-center gap-2 border border-[#161616] bg-[#161616] px-4 text-xs font-medium text-[#EDEBE6] transition-colors hover:border-[#C9A25E] hover:bg-[#C9A25E] hover:text-[#161616]"
+                    className="inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[#0F1115] px-4 text-xs font-medium text-white shadow-sm transition-colors hover:bg-amber-500 hover:text-[#0F1115]"
                   >
-                    <Plus className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <Plus className="h-3.5 w-3.5" strokeWidth={2} />
                     <span>Yeni Kategori</span>
                   </button>
                 </div>
               </div>
 
-              <div className="overflow-x-auto border border-[#E5E5E2] bg-white">
+              <div className="overflow-x-auto rounded-2xl border border-[#E5E7EB] bg-white shadow-sm">
                 <table className="w-full min-w-[720px] border-collapse text-left">
                   <thead>
-                    <tr className="border-b border-[#E5E5E2] bg-[#F4F4F2]/70 text-[11px] font-medium tracking-[0.08em] text-[#1C1D1F]/60">
-                      <th className="px-4 py-3.5 w-20">Sıra</th>
-                      <th className="px-4 py-3.5 w-24">Kapak</th>
+                    <tr className="border-b border-[#E5E7EB] bg-[#F8F9FA] text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500">
+                      <th className="w-20 px-4 py-3.5">Sıra</th>
+                      <th className="w-24 px-4 py-3.5">Kapak</th>
                       <th className="px-4 py-3.5">Kategori (TR / EN)</th>
                       <th className="px-4 py-3.5">URL Slug</th>
-                      <th className="px-4 py-3.5 text-center w-24">Ürün</th>
-                      <th className="px-4 py-3.5 text-right w-48">İşlemler</th>
+                      <th className="w-24 px-4 py-3.5 text-center">Ürün</th>
+                      <th className="w-48 px-4 py-3.5 text-right">İşlemler</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E5E5E2] text-sm">
+                  <tbody className="divide-y divide-[#F1F3F5] text-sm">
                     {sortedCategories.map((cat, idx) => {
                       const count = products.filter((p) => p.categoryId === cat.id).length;
                       const isConfirming = confirmDeleteId === cat.id;
 
                       return (
-                        <tr key={cat.id} className="hover:bg-[#F4F4F2]/45">
+                        <tr key={cat.id} className="transition-colors hover:bg-[#F8F9FA]">
                           <td className="px-4 py-3">
                             <div className="flex items-center gap-1">
-                              <span className="w-5 tabular-nums text-xs text-[#1C1D1F]/55">
+                              <span className="w-5 tabular-nums text-xs font-medium text-slate-500">
                                 {idx + 1}
                               </span>
                               <div className="flex flex-col">
@@ -940,24 +979,24 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                   disabled={idx === 0}
                                   onClick={() => handleMoveCategory(cat.id, 'up')}
                                   aria-label={`${cat.name.tr} kategorisini yukarı taşı`}
-                                  className="p-0.5 text-[#1C1D1F]/55 hover:text-[#1C1D1F] disabled:opacity-25"
+                                  className="rounded p-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-900 disabled:opacity-25"
                                 >
-                                  <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.35} />
+                                  <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.75} />
                                 </button>
                                 <button
                                   type="button"
                                   disabled={idx === sortedCategories.length - 1}
                                   onClick={() => handleMoveCategory(cat.id, 'down')}
                                   aria-label={`${cat.name.tr} kategorisini aşağı taşı`}
-                                  className="p-0.5 text-[#1C1D1F]/55 hover:text-[#1C1D1F] disabled:opacity-25"
+                                  className="rounded p-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-900 disabled:opacity-25"
                                 >
-                                  <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.35} />
+                                  <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.75} />
                                 </button>
                               </div>
                             </div>
                           </td>
                           <td className="px-4 py-3">
-                            <div className="aspect-[4/3] w-16 overflow-hidden border border-[#E5E5E2] bg-[#F4F4F2]">
+                            <div className="aspect-[4/3] w-16 overflow-hidden rounded-lg border border-[#E5E7EB] bg-slate-50">
                               <SafeImage
                                 src={cat.coverImage}
                                 alt={cat.name.tr}
@@ -968,14 +1007,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             </div>
                           </td>
                           <td className="px-4 py-3">
-                            <p className="font-medium text-[#1C1D1F]">{cat.name.tr}</p>
-                            <p className="text-xs text-[#1C1D1F]/52">{cat.name.en}</p>
+                            <p className="font-medium text-slate-900">{cat.name.tr}</p>
+                            <p className="text-xs text-slate-400">{cat.name.en}</p>
                           </td>
-                          <td className="px-4 py-3 font-mono text-xs text-[#1C1D1F]/65">
+                          <td className="px-4 py-3 font-mono text-xs text-slate-500">
                             /{cat.seo.slug}
                           </td>
-                          <td className="px-4 py-3 text-center tabular-nums text-xs text-[#1C1D1F]/70">
-                            {count}
+                          <td className="px-4 py-3 text-center">
+                            <span className="inline-flex min-w-[28px] items-center justify-center rounded-full bg-slate-100 px-2 py-0.5 tabular-nums text-xs font-medium text-slate-700">
+                              {count}
+                            </span>
                           </td>
                           <td className="px-4 py-3 text-right">
                             {isConfirming ? (
@@ -983,14 +1024,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => handleDeleteCategory(cat.id)}
-                                  className="font-medium text-[#9B2C2C] hover:underline"
+                                  className="font-semibold text-rose-600 hover:underline"
                                 >
                                   Silmeyi Onayla
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => setConfirmDeleteId(null)}
-                                  className="text-[#1C1D1F]/55 hover:underline"
+                                  className="text-slate-500 hover:underline"
                                 >
                                   İptal
                                 </button>
@@ -1001,18 +1042,18 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                   type="button"
                                   onClick={() => openEditCategory(cat)}
                                   aria-label={`${cat.name.tr} düzenle`}
-                                  className="inline-flex h-8 items-center gap-1.5 border border-[#E5E5E2] bg-white px-3 text-xs text-[#1C1D1F] transition-colors hover:border-[#C9A25E] hover:text-[#8E6F3A]"
+                                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:border-amber-300 hover:bg-amber-50/70 hover:text-slate-900"
                                 >
-                                  <Edit3 className="h-3.5 w-3.5" strokeWidth={1.35} />
+                                  <Edit3 className="h-3.5 w-3.5" strokeWidth={1.75} />
                                   <span>Düzenle</span>
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => setConfirmDeleteId(cat.id)}
                                   aria-label={`${cat.name.tr} sil`}
-                                  className="inline-flex h-8 w-8 items-center justify-center border border-[#E5E5E2] bg-white text-[#1C1D1F]/60 transition-colors hover:border-[#9B2C2C] hover:text-[#9B2C2C]"
+                                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white text-slate-500 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
                                 >
-                                  <Trash2 className="h-3.5 w-3.5" strokeWidth={1.35} />
+                                  <Trash2 className="h-3.5 w-3.5" strokeWidth={1.75} />
                                 </button>
                               </div>
                             )}
@@ -1029,11 +1070,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           {/* -------------------- ÜRÜNLER -------------------- */}
           {section === 'products' && (
             <div className="space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-4 border border-[#E5E5E2] bg-white px-4 py-3">
+              <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E5E7EB] bg-white px-4 py-3 shadow-sm">
                 <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
                   <Search
-                    className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#1C1D1F]/40"
-                    strokeWidth={1.5}
+                    className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"
+                    strokeWidth={1.75}
                   />
                   <input
                     type="search"
@@ -1041,19 +1082,19 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     onChange={(e) => setProductSearch(e.target.value)}
                     placeholder="Ürün adı veya SKU ara..."
                     aria-label="Ürünlerde ara"
-                    className="w-full border border-[#E5E5E2] bg-[#F4F4F2]/60 py-2 pl-9 pr-3 text-xs text-[#1C1D1F] focus:border-[#C9A25E] focus:bg-white focus:outline-none"
+                    className="w-full rounded-lg border border-[#E5E7EB] bg-[#F8F9FA] py-2 pl-9 pr-3 text-xs text-slate-900 transition-all focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/15"
                   />
                 </div>
 
                 <div className="flex items-center gap-2.5">
-                  <label htmlFor="admin-cat-filter" className="text-xs text-[#1C1D1F]/60">
+                  <label htmlFor="admin-cat-filter" className="text-xs font-medium text-slate-500">
                     Kategori:
                   </label>
                   <select
                     id="admin-cat-filter"
                     value={productCategoryFilter}
                     onChange={(e) => setProductCategoryFilter(e.target.value)}
-                    className="border border-[#E5E5E2] bg-white px-3 py-2 text-xs text-[#1C1D1F] focus:border-[#C9A25E] focus:outline-none"
+                    className="rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-xs text-slate-800 transition-all focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/15"
                   >
                     <option value="all">Tümü ({products.length})</option>
                     {sortedCategories.map((c) => (
@@ -1065,27 +1106,27 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 </div>
               </div>
 
-              <div className="overflow-x-auto border border-[#E5E5E2] bg-white">
+              <div className="overflow-x-auto rounded-2xl border border-[#E5E7EB] bg-white shadow-sm">
                 <table className="w-full min-w-[780px] border-collapse text-left">
                   <thead>
-                    <tr className="border-b border-[#E5E5E2] bg-[#F4F4F2]/70 text-[11px] font-medium tracking-[0.08em] text-[#1C1D1F]/60">
-                      <th className="px-4 py-3.5 w-24">Görsel</th>
+                    <tr className="border-b border-[#E5E7EB] bg-[#F8F9FA] text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500">
+                      <th className="w-24 px-4 py-3.5">Görsel</th>
                       <th className="px-4 py-3.5">Ürün Adı (TR / EN)</th>
                       <th className="px-4 py-3.5">SKU</th>
                       <th className="px-4 py-3.5">Kategori</th>
                       <th className="px-4 py-3.5">Slug</th>
-                      <th className="px-4 py-3.5 text-right w-48">İşlemler</th>
+                      <th className="w-48 px-4 py-3.5 text-right">İşlemler</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E5E5E2] text-sm">
+                  <tbody className="divide-y divide-[#F1F3F5] text-sm">
                     {filteredAdminProducts.map((prod) => {
                       const cat = findCategoryById(sortedCategories, prod.categoryId);
                       const isConfirming = confirmDeleteId === prod.id;
 
                       return (
-                        <tr key={prod.id} className="hover:bg-[#F4F4F2]/45">
+                        <tr key={prod.id} className="transition-colors hover:bg-[#F8F9FA]">
                           <td className="px-4 py-3">
-                            <div className="aspect-[4/3] w-16 overflow-hidden border border-[#E5E5E2] bg-[#F4F4F2]">
+                            <div className="aspect-[4/3] w-16 overflow-hidden rounded-lg border border-[#E5E7EB] bg-slate-50">
                               <SafeImage
                                 src={prod.coverImage}
                                 alt={prod.name.tr}
@@ -1096,22 +1137,22 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             </div>
                           </td>
                           <td className="px-4 py-3">
-                            <p className="font-medium text-[#1C1D1F]">{prod.name.tr}</p>
-                            <p className="text-xs text-[#1C1D1F]/52">{prod.name.en}</p>
+                            <p className="font-medium text-slate-900">{prod.name.tr}</p>
+                            <p className="text-xs text-slate-400">{prod.name.en}</p>
                           </td>
-                          <td className="px-4 py-3 tabular-nums text-xs tracking-[0.06em] text-[#1C1D1F]/80">
+                          <td className="px-4 py-3 font-mono tabular-nums text-xs text-slate-600">
                             {prod.sku}
                           </td>
-                          <td className="px-4 py-3 text-xs text-[#1C1D1F]/70">
+                          <td className="px-4 py-3">
                             {cat ? (
-                              <span className="inline-block bg-[#F4F4F2] px-2 py-0.5 text-[11px] text-[#1C1D1F]/78">
+                              <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
                                 {cat.name.tr}
                               </span>
                             ) : (
                               '—'
                             )}
                           </td>
-                          <td className="px-4 py-3 font-mono text-xs text-[#1C1D1F]/60">
+                          <td className="px-4 py-3 font-mono text-xs text-slate-500">
                             /{prod.seo.slug}
                           </td>
                           <td className="px-4 py-3 text-right">
@@ -1120,14 +1161,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => handleDeleteProduct(prod.id)}
-                                  className="font-medium text-[#9B2C2C] hover:underline"
+                                  className="font-semibold text-rose-600 hover:underline"
                                 >
                                   Silmeyi Onayla
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => setConfirmDeleteId(null)}
-                                  className="text-[#1C1D1F]/55 hover:underline"
+                                  className="text-slate-500 hover:underline"
                                 >
                                   İptal
                                 </button>
@@ -1139,9 +1180,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                     type="button"
                                     onClick={() => openEditProduct(prod)}
                                     aria-label={`${prod.name.tr} düzenle`}
-                                    className="inline-flex h-8 items-center gap-1.5 border border-[#E5E5E2] bg-white px-3 text-xs text-[#1C1D1F] transition-colors hover:border-[#C9A25E] hover:text-[#8E6F3A]"
+                                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:border-amber-300 hover:bg-amber-50/70 hover:text-slate-900"
                                   >
-                                    <Edit3 className="h-3.5 w-3.5" strokeWidth={1.35} />
+                                    <Edit3 className="h-3.5 w-3.5" strokeWidth={1.75} />
                                     <span>Düzenle</span>
                                   </button>
                                 )}
@@ -1150,9 +1191,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                     type="button"
                                     onClick={() => setConfirmDeleteId(prod.id)}
                                     aria-label={`${prod.name.tr} sil`}
-                                    className="inline-flex h-8 w-8 items-center justify-center border border-[#E5E5E2] bg-white text-[#1C1D1F]/60 transition-colors hover:border-[#9B2C2C] hover:text-[#9B2C2C]"
+                                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white text-slate-500 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
                                   >
-                                    <Trash2 className="h-3.5 w-3.5" strokeWidth={1.35} />
+                                    <Trash2 className="h-3.5 w-3.5" strokeWidth={1.75} />
                                   </button>
                                 )}
                               </div>
@@ -1165,7 +1206,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       <tr>
                         <td
                           colSpan={6}
-                          className="px-6 py-12 text-center text-sm text-[#1C1D1F]/55"
+                          className="px-6 py-12 text-center text-sm text-slate-500"
                         >
                           Bu filtreye uygun ürün bulunamadı.
                         </td>
@@ -1185,53 +1226,53 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label={categoryDraft.id ? 'Kategori Düzenle' : 'Yeni Kategori Ekle'}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#161616]/70 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F1115]/60 p-4 backdrop-blur-xs"
         >
           <form
             onSubmit={handleSaveCategory}
-            className="flex max-h-[90vh] w-full max-w-2xl flex-col border border-[#E5E5E2] bg-white text-[#1C1D1F]"
+            className="admin-modal-in flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white text-slate-900 shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-[#E5E5E2] px-6 py-5">
-              <h2 className="font-serif text-2xl font-normal">
+            <div className="flex items-center justify-between border-b border-[#E5E7EB] px-6 py-5">
+              <h2 className="text-lg font-semibold tracking-tight text-slate-900">
                 {categoryDraft.id ? 'Kategoriyi Düzenle' : 'Yeni Kategori'}
               </h2>
               <button
                 type="button"
                 onClick={() => setCategoryDraft(null)}
                 aria-label="Formu kapat"
-                className="flex h-9 w-9 items-center justify-center text-[#1C1D1F]/60 hover:text-[#1C1D1F]"
+                className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
               >
-                <X className="h-5 w-5" strokeWidth={1.35} />
+                <X className="h-4.5 w-4.5" strokeWidth={1.75} />
               </button>
             </div>
 
-            <div className="flex gap-6 border-b border-[#E5E5E2] px-6">
-              <button
-                type="button"
-                onClick={() => setCategoryTab('general')}
-                className={`relative py-3 text-xs tracking-[0.08em] ${
-                  categoryTab === 'general' ? 'font-medium text-[#1C1D1F]' : 'text-[#1C1D1F]/55'
-                }`}
-              >
-                Genel Bilgiler
-                {categoryTab === 'general' && (
-                  <span className="absolute inset-x-0 bottom-0 h-[1.5px] bg-[#C9A25E]" />
-                )}
-              </button>
-              {canManageSeo && (
+            <div className="border-b border-[#E5E7EB] px-6 py-3">
+              <div className="inline-flex items-center gap-1 rounded-full bg-[#F1F3F5] p-1">
                 <button
                   type="button"
-                  onClick={() => setCategoryTab('seo')}
-                  className={`relative py-3 text-xs tracking-[0.08em] ${
-                    categoryTab === 'seo' ? 'font-medium text-[#1C1D1F]' : 'text-[#1C1D1F]/55'
+                  onClick={() => setCategoryTab('general')}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
+                    categoryTab === 'general'
+                      ? 'bg-white text-slate-900 shadow-sm'
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  SEO Ayarları
-                  {categoryTab === 'seo' && (
-                    <span className="absolute inset-x-0 bottom-0 h-[1.5px] bg-[#C9A25E]" />
-                  )}
+                  Genel Bilgiler
                 </button>
-              )}
+                {canManageSeo && (
+                  <button
+                    type="button"
+                    onClick={() => setCategoryTab('seo')}
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
+                      categoryTab === 'seo'
+                        ? 'bg-white text-slate-900 shadow-sm'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    SEO Ayarları
+                  </button>
+                )}
+              </div>
             </div>
 
             <div className="flex-1 overflow-y-auto px-6 py-6">
@@ -1239,7 +1280,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 <div className="space-y-5">
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="cat-name-tr" className="mb-1.5 block text-xs font-medium text-[#1C1D1F]">
+                      <label htmlFor="cat-name-tr" className="mb-1.5 block text-xs font-medium text-slate-700">
                         Kategori Adı (TR) *
                       </label>
                       <input
@@ -1260,14 +1301,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                 },
                           });
                         }}
-                        className="w-full border border-[#E5E5E2] bg-white px-3.5 py-2.5 text-sm focus:border-[#C9A25E] focus:outline-none"
+                        className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm transition-all focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/15"
                       />
                       {categoryErrors.nameTr && (
-                        <p className="mt-1 text-xs text-[#9B2C2C]">{categoryErrors.nameTr}</p>
+                        <p className="mt-1 text-xs text-rose-600">{categoryErrors.nameTr}</p>
                       )}
                     </div>
                     <div>
-                      <label htmlFor="cat-name-en" className="mb-1.5 block text-xs font-medium text-[#1C1D1F]">
+                      <label htmlFor="cat-name-en" className="mb-1.5 block text-xs font-medium text-slate-700">
                         Kategori Adı (EN) *
                       </label>
                       <input
@@ -1277,16 +1318,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         onChange={(e) =>
                           setCategoryDraft({ ...categoryDraft, nameEn: e.target.value })
                         }
-                        className="w-full border border-[#E5E5E2] bg-white px-3.5 py-2.5 text-sm focus:border-[#C9A25E] focus:outline-none"
+                        className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm transition-all focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/15"
                       />
                       {categoryErrors.nameEn && (
-                        <p className="mt-1 text-xs text-[#9B2C2C]">{categoryErrors.nameEn}</p>
+                        <p className="mt-1 text-xs text-rose-600">{categoryErrors.nameEn}</p>
                       )}
                     </div>
                   </div>
 
                   <div>
-                    <label htmlFor="cat-desc-tr" className="mb-1.5 block text-xs font-medium text-[#1C1D1F]">
+                    <label htmlFor="cat-desc-tr" className="mb-1.5 block text-xs font-medium text-slate-700">
                       Kısa Açıklama (TR)
                     </label>
                     <textarea
@@ -1296,12 +1337,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       onChange={(e) =>
                         setCategoryDraft({ ...categoryDraft, descriptionTr: e.target.value })
                       }
-                      className="w-full border border-[#E5E5E2] bg-white px-3.5 py-2.5 text-sm focus:border-[#C9A25E] focus:outline-none"
+                      className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm transition-all focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/15"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="cat-desc-en" className="mb-1.5 block text-xs font-medium text-[#1C1D1F]">
+                    <label htmlFor="cat-desc-en" className="mb-1.5 block text-xs font-medium text-slate-700">
                       Kısa Açıklama (EN)
                     </label>
                     <textarea
@@ -1311,7 +1352,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       onChange={(e) =>
                         setCategoryDraft({ ...categoryDraft, descriptionEn: e.target.value })
                       }
-                      className="w-full border border-[#E5E5E2] bg-white px-3.5 py-2.5 text-sm focus:border-[#C9A25E] focus:outline-none"
+                      className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm transition-all focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/15"
                     />
                   </div>
 
@@ -1334,17 +1375,17 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               ) : null}
             </div>
 
-            <div className="flex items-center justify-end gap-3 border-t border-[#E5E5E2] bg-[#F4F4F2]/50 px-6 py-4">
+            <div className="flex items-center justify-end gap-2.5 border-t border-[#E5E7EB] bg-[#F8F9FA] px-6 py-4">
               <button
                 type="button"
                 onClick={() => setCategoryDraft(null)}
-                className="min-h-[40px] border border-[#E5E5E2] bg-white px-5 text-xs tracking-[0.06em] text-[#1C1D1F] hover:border-[#1C1D1F]/40"
+                className="min-h-[38px] rounded-lg border border-[#E5E7EB] bg-white px-4 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
               >
                 Vazgeç
               </button>
               <button
                 type="submit"
-                className="min-h-[40px] border border-[#161616] bg-[#161616] px-6 text-xs font-medium tracking-[0.08em] text-[#EDEBE6] hover:border-[#C9A25E] hover:bg-[#C9A25E] hover:text-[#161616]"
+                className="min-h-[38px] rounded-lg bg-[#0F1115] px-5 text-xs font-medium text-white shadow-sm transition-colors hover:bg-amber-500 hover:text-[#0F1115]"
               >
                 Kaydet
               </button>
@@ -1359,49 +1400,50 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label={productDraft.id ? 'Ürün Düzenle' : 'Yeni Ürün Ekle'}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#161616]/70 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F1115]/60 p-4 backdrop-blur-xs"
         >
           <form
             onSubmit={handleSaveProduct}
-            className="flex max-h-[92vh] w-full max-w-3xl flex-col border border-[#E5E5E2] bg-white text-[#1C1D1F]"
+            className="admin-modal-in flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white text-slate-900 shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-[#E5E5E2] px-6 py-5">
-              <h2 className="font-serif text-2xl font-normal">
+            <div className="flex items-center justify-between border-b border-[#E5E7EB] px-6 py-5">
+              <h2 className="text-lg font-semibold tracking-tight text-slate-900">
                 {productDraft.id ? 'Ürünü Düzenle' : 'Yeni Ürün Ekle'}
               </h2>
               <button
                 type="button"
                 onClick={() => setProductDraft(null)}
                 aria-label="Ürün formunu kapat"
-                className="flex h-9 w-9 items-center justify-center text-[#1C1D1F]/60 hover:text-[#1C1D1F]"
+                className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
               >
-                <X className="h-5 w-5" strokeWidth={1.35} />
+                <X className="h-4.5 w-4.5" strokeWidth={1.75} />
               </button>
             </div>
 
-            <div className="flex flex-wrap gap-6 border-b border-[#E5E5E2] px-6">
-              {(
-                [
-                  { id: 'general', label: 'Genel Bilgiler' },
-                  { id: 'media', label: 'Görseller' },
-                  { id: 'specs', label: 'Teknik Özellikler' },
-                  ...(canManageSeo ? [{ id: 'seo' as const, label: 'SEO Ayarları' }] : []),
-                ] as Array<{ id: ProductFormTab; label: string }>
-              ).map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setProductTab(tab.id)}
-                  className={`relative py-3 text-xs tracking-[0.06em] whitespace-nowrap ${
-                    productTab === tab.id ? 'font-medium text-[#1C1D1F]' : 'text-[#1C1D1F]/55'
-                  }`}
-                >
-                  {tab.label}
-                  {productTab === tab.id && (
-                    <span className="absolute inset-x-0 bottom-0 h-[1.5px] bg-[#C9A25E]" />
-                  )}
-                </button>
-              ))}
+            <div className="border-b border-[#E5E7EB] px-6 py-3">
+              <div className="inline-flex flex-wrap items-center gap-1 rounded-full bg-[#F1F3F5] p-1">
+                {(
+                  [
+                    { id: 'general', label: 'Genel Bilgiler' },
+                    { id: 'media', label: 'Görseller' },
+                    { id: 'specs', label: 'Teknik Özellikler' },
+                    ...(canManageSeo ? [{ id: 'seo' as const, label: 'SEO Ayarları' }] : []),
+                  ] as Array<{ id: ProductFormTab; label: string }>
+                ).map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setProductTab(tab.id)}
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all whitespace-nowrap ${
+                      productTab === tab.id
+                        ? 'bg-white text-slate-900 shadow-sm'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div className="flex-1 overflow-y-auto px-6 py-6">
@@ -1409,7 +1451,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 <div className="space-y-5">
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="prod-name-tr" className="mb-1.5 block text-xs font-medium">
+                      <label htmlFor="prod-name-tr" className="mb-1.5 block text-xs font-medium text-slate-700">
                         Ürün Adı (TR) *
                       </label>
                       <input
@@ -1430,14 +1472,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                 },
                           });
                         }}
-                        className="w-full border border-[#E5E5E2] bg-white px-3.5 py-2.5 text-sm focus:border-[#C9A25E] focus:outline-none"
+                        className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm transition-all focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/15"
                       />
                       {productErrors.nameTr && (
-                        <p className="mt-1 text-xs text-[#9B2C2C]">{productErrors.nameTr}</p>
+                        <p className="mt-1 text-xs text-rose-600">{productErrors.nameTr}</p>
                       )}
                     </div>
                     <div>
-                      <label htmlFor="prod-name-en" className="mb-1.5 block text-xs font-medium">
+                      <label htmlFor="prod-name-en" className="mb-1.5 block text-xs font-medium text-slate-700">
                         Ürün Adı (EN) *
                       </label>
                       <input
@@ -1447,17 +1489,17 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         onChange={(e) =>
                           setProductDraft({ ...productDraft, nameEn: e.target.value })
                         }
-                        className="w-full border border-[#E5E5E2] bg-white px-3.5 py-2.5 text-sm focus:border-[#C9A25E] focus:outline-none"
+                        className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm transition-all focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/15"
                       />
                       {productErrors.nameEn && (
-                        <p className="mt-1 text-xs text-[#9B2C2C]">{productErrors.nameEn}</p>
+                        <p className="mt-1 text-xs text-rose-600">{productErrors.nameEn}</p>
                       )}
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="prod-sku" className="mb-1.5 block text-xs font-medium">
+                      <label htmlFor="prod-sku" className="mb-1.5 block text-xs font-medium text-slate-700">
                         Ürün Kodu (SKU) *
                       </label>
                       <input
@@ -1468,14 +1510,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           setProductDraft({ ...productDraft, sku: e.target.value })
                         }
                         placeholder="DA-AVZ-109"
-                        className="w-full border border-[#E5E5E2] bg-white px-3.5 py-2.5 text-sm tabular-nums focus:border-[#C9A25E] focus:outline-none"
+                        className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-2.5 font-mono text-sm tabular-nums transition-all focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/15"
                       />
                       {productErrors.sku && (
-                        <p className="mt-1 text-xs text-[#9B2C2C]">{productErrors.sku}</p>
+                        <p className="mt-1 text-xs text-rose-600">{productErrors.sku}</p>
                       )}
                     </div>
                     <div>
-                      <label htmlFor="prod-category" className="mb-1.5 block text-xs font-medium">
+                      <label htmlFor="prod-category" className="mb-1.5 block text-xs font-medium text-slate-700">
                         Kategori *
                       </label>
                       <select
@@ -1484,7 +1526,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         onChange={(e) =>
                           setProductDraft({ ...productDraft, categoryId: e.target.value })
                         }
-                        className="w-full border border-[#E5E5E2] bg-white px-3.5 py-2.5 text-sm focus:border-[#C9A25E] focus:outline-none"
+                        className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm transition-all focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/15"
                       >
                         <option value="">Seçiniz...</option>
                         {sortedCategories.map((c) => (
@@ -1494,13 +1536,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         ))}
                       </select>
                       {productErrors.categoryId && (
-                        <p className="mt-1 text-xs text-[#9B2C2C]">{productErrors.categoryId}</p>
+                        <p className="mt-1 text-xs text-rose-600">{productErrors.categoryId}</p>
                       )}
                     </div>
                   </div>
 
                   <div>
-                    <label htmlFor="prod-desc-tr" className="mb-1.5 block text-xs font-medium">
+                    <label htmlFor="prod-desc-tr" className="mb-1.5 block text-xs font-medium text-slate-700">
                       Kısa Açıklama (TR)
                     </label>
                     <textarea
@@ -1513,12 +1555,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           shortDescriptionTr: e.target.value,
                         })
                       }
-                      className="w-full border border-[#E5E5E2] bg-white px-3.5 py-2.5 text-sm focus:border-[#C9A25E] focus:outline-none"
+                      className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm transition-all focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/15"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="prod-desc-en" className="mb-1.5 block text-xs font-medium">
+                    <label htmlFor="prod-desc-en" className="mb-1.5 block text-xs font-medium text-slate-700">
                       Kısa Açıklama (EN)
                     </label>
                     <textarea
@@ -1531,7 +1573,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           shortDescriptionEn: e.target.value,
                         })
                       }
-                      className="w-full border border-[#E5E5E2] bg-white px-3.5 py-2.5 text-sm focus:border-[#C9A25E] focus:outline-none"
+                      className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm transition-all focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/15"
                     />
                   </div>
                 </div>
@@ -1548,7 +1590,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     error={productErrors.coverImage}
                   />
 
-                  <div className="border-t border-[#E5E5E2] pt-6">
+                  <div className="border-t border-[#E5E7EB] pt-6">
                     <MediaPicker
                       label="Hover Görseli (Işık Açık)"
                       value={productDraft.hoverImage}
@@ -1556,22 +1598,22 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         setProductDraft({ ...productDraft, hoverImage })
                       }
                     />
-                    <p className="mt-2.5 text-xs text-[#1C1D1F]/55">
+                    <p className="mt-2.5 text-xs text-slate-500">
                       Opsiyonel. Boş bırakılırsa liste kartında sıcak gün ışığı efekti uygulanır.
                     </p>
                   </div>
 
-                  <div className="border-t border-[#E5E5E2] pt-6">
+                  <div className="border-t border-[#E5E7EB] pt-6">
                     <div className="mb-4 flex items-center justify-between">
-                      <span className="text-xs font-medium tracking-[0.06em]">
+                      <span className="text-xs font-semibold text-slate-800">
                         Galeri / Teknik Çizim Görselleri ({productDraft.galleryImages.length})
                       </span>
                       <button
                         type="button"
                         onClick={handleAddGallerySlot}
-                        className="inline-flex min-h-[34px] items-center gap-1.5 border border-[#E5E5E2] bg-white px-3 text-[11px] hover:border-[#C9A25E] hover:text-[#8E6F3A]"
+                        className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 text-xs font-medium text-slate-700 shadow-xs transition-colors hover:border-amber-300 hover:bg-amber-50/70"
                       >
-                        <Plus className="h-3.5 w-3.5" strokeWidth={1.35} />
+                        <Plus className="h-3.5 w-3.5" strokeWidth={1.75} />
                         <span>Görsel Ekle</span>
                       </button>
                     </div>
@@ -1579,13 +1621,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       {productDraft.galleryImages.map((img, idx) => (
                         <div
                           key={`gallery-${idx}`}
-                          className="border border-[#E5E5E2] bg-[#F4F4F2]/40 p-4"
+                          className="rounded-xl border border-[#E5E7EB] bg-[#F8F9FA] p-4"
                         >
                           <div className="mb-3 flex justify-end">
                             <button
                               type="button"
                               onClick={() => handleRemoveGallerySlot(idx)}
-                              className="text-[11px] text-[#9B2C2C] hover:underline"
+                              className="text-xs font-medium text-rose-600 hover:underline"
                             >
                               Slotu Kaldır
                             </button>
@@ -1598,7 +1640,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         </div>
                       ))}
                       {productDraft.galleryImages.length === 0 && (
-                        <p className="text-xs text-[#1C1D1F]/55">
+                        <p className="text-xs text-slate-500">
                           İkincil açı veya teknik çizim eklemek için “Görsel Ekle” butonunu kullanın.
                         </p>
                       )}
@@ -1610,7 +1652,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               {productTab === 'specs' && (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="spec-dim" className="mb-1.5 block text-xs font-medium">
+                    <label htmlFor="spec-dim" className="mb-1.5 block text-xs font-medium text-slate-700">
                       Ölçüler
                     </label>
                     <input
@@ -1621,11 +1663,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         setProductDraft({ ...productDraft, dimensions: e.target.value })
                       }
                       placeholder="Ø90 × H 120 cm"
-                      className="w-full border border-[#E5E5E2] bg-white px-3.5 py-2.5 text-sm tabular-nums focus:border-[#C9A25E] focus:outline-none"
+                      className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm tabular-nums transition-all focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/15"
                     />
                   </div>
                   <div>
-                    <label htmlFor="spec-kelvin" className="mb-1.5 block text-xs font-medium">
+                    <label htmlFor="spec-kelvin" className="mb-1.5 block text-xs font-medium text-slate-700">
                       Işık Rengi / Kelvin
                     </label>
                     <input
@@ -1636,11 +1678,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         setProductDraft({ ...productDraft, colorTemperature: e.target.value })
                       }
                       placeholder="2700K (CRI 95+)"
-                      className="w-full border border-[#E5E5E2] bg-white px-3.5 py-2.5 text-sm tabular-nums focus:border-[#C9A25E] focus:outline-none"
+                      className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm tabular-nums transition-all focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/15"
                     />
                   </div>
                   <div>
-                    <label htmlFor="spec-mat-tr" className="mb-1.5 block text-xs font-medium">
+                    <label htmlFor="spec-mat-tr" className="mb-1.5 block text-xs font-medium text-slate-700">
                       Materyal (TR)
                     </label>
                     <input
@@ -1651,11 +1693,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         setProductDraft({ ...productDraft, materialTr: e.target.value })
                       }
                       placeholder="Fırçalanmış Pirinç, Alabaster"
-                      className="w-full border border-[#E5E5E2] bg-white px-3.5 py-2.5 text-sm focus:border-[#C9A25E] focus:outline-none"
+                      className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm transition-all focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/15"
                     />
                   </div>
                   <div>
-                    <label htmlFor="spec-mat-en" className="mb-1.5 block text-xs font-medium">
+                    <label htmlFor="spec-mat-en" className="mb-1.5 block text-xs font-medium text-slate-700">
                       Materyal (EN)
                     </label>
                     <input
@@ -1666,11 +1708,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         setProductDraft({ ...productDraft, materialEn: e.target.value })
                       }
                       placeholder="Brushed Brass, Alabaster"
-                      className="w-full border border-[#E5E5E2] bg-white px-3.5 py-2.5 text-sm focus:border-[#C9A25E] focus:outline-none"
+                      className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm transition-all focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/15"
                     />
                   </div>
                   <div>
-                    <label htmlFor="spec-socket" className="mb-1.5 block text-xs font-medium">
+                    <label htmlFor="spec-socket" className="mb-1.5 block text-xs font-medium text-slate-700">
                       Duy / LED Tipi
                     </label>
                     <input
@@ -1681,11 +1723,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         setProductDraft({ ...productDraft, socketOrLed: e.target.value })
                       }
                       placeholder="Entegre LED · 48W · DALI"
-                      className="w-full border border-[#E5E5E2] bg-white px-3.5 py-2.5 text-sm focus:border-[#C9A25E] focus:outline-none"
+                      className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm transition-all focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/15"
                     />
                   </div>
                   <div>
-                    <label htmlFor="spec-ip" className="mb-1.5 block text-xs font-medium">
+                    <label htmlFor="spec-ip" className="mb-1.5 block text-xs font-medium text-slate-700">
                       Koruma Sınıfı (IP)
                     </label>
                     <input
@@ -1696,11 +1738,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         setProductDraft({ ...productDraft, ipRating: e.target.value })
                       }
                       placeholder="IP20"
-                      className="w-full border border-[#E5E5E2] bg-white px-3.5 py-2.5 text-sm tabular-nums focus:border-[#C9A25E] focus:outline-none"
+                      className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm tabular-nums transition-all focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/15"
                     />
                   </div>
                   <div>
-                    <label htmlFor="spec-mount-tr" className="mb-1.5 block text-xs font-medium">
+                    <label htmlFor="spec-mount-tr" className="mb-1.5 block text-xs font-medium text-slate-700">
                       Montaj (TR)
                     </label>
                     <input
@@ -1711,11 +1753,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         setProductDraft({ ...productDraft, mountingTr: e.target.value })
                       }
                       placeholder="Sıva altı / Çelik askılı"
-                      className="w-full border border-[#E5E5E2] bg-white px-3.5 py-2.5 text-sm focus:border-[#C9A25E] focus:outline-none"
+                      className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm transition-all focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/15"
                     />
                   </div>
                   <div>
-                    <label htmlFor="spec-mount-en" className="mb-1.5 block text-xs font-medium">
+                    <label htmlFor="spec-mount-en" className="mb-1.5 block text-xs font-medium text-slate-700">
                       Montaj (EN)
                     </label>
                     <input
@@ -1726,7 +1768,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         setProductDraft({ ...productDraft, mountingEn: e.target.value })
                       }
                       placeholder="Recessed / Cable suspended"
-                      className="w-full border border-[#E5E5E2] bg-white px-3.5 py-2.5 text-sm focus:border-[#C9A25E] focus:outline-none"
+                      className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm transition-all focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/15"
                     />
                   </div>
                 </div>
@@ -1742,17 +1784,17 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               )}
             </div>
 
-            <div className="flex items-center justify-end gap-3 border-t border-[#E5E5E2] bg-[#F4F4F2]/50 px-6 py-4">
+            <div className="flex items-center justify-end gap-2.5 border-t border-[#E5E7EB] bg-[#F8F9FA] px-6 py-4">
               <button
                 type="button"
                 onClick={() => setProductDraft(null)}
-                className="min-h-[40px] border border-[#E5E5E2] bg-white px-5 text-xs tracking-[0.06em] text-[#1C1D1F] hover:border-[#1C1D1F]/40"
+                className="min-h-[38px] rounded-lg border border-[#E5E7EB] bg-white px-4 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
               >
                 Vazgeç
               </button>
               <button
                 type="submit"
-                className="min-h-[40px] border border-[#161616] bg-[#161616] px-6 text-xs font-medium tracking-[0.08em] text-[#EDEBE6] hover:border-[#C9A25E] hover:bg-[#C9A25E] hover:text-[#161616]"
+                className="min-h-[38px] rounded-lg bg-[#0F1115] px-5 text-xs font-medium text-white shadow-sm transition-colors hover:bg-amber-500 hover:text-[#0F1115]"
               >
                 Ürünü Kaydet
               </button>

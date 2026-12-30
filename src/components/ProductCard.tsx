@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { Category, Locale, Product } from '../types/catalog';
 import { isBlueprintMedia, resolveProductHoverImage } from '../utils/catalogLogic';
 import { SafeImage } from './SafeImage';
+import { WallLightSwitch } from './WallLightSwitch';
 
 interface ProductCardProps {
   product: Product;
@@ -21,11 +22,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 }) => {
   const cardRef = useRef<HTMLAnchorElement | null>(null);
   const [isLitMobile, setIsLitMobile] = useState(false);
+  const [manualLight, setManualLight] = useState<boolean | null>(null);
 
   const name = product.name[locale];
   const hoverImage = resolveProductHoverImage(product);
   const isBlueprintCover = isBlueprintMedia(product.coverImage);
   const detailPath = `/urun/${product.seo.slug}`;
+
+  const isForcedOn = manualLight === true;
+  const isForcedOff = manualLight === false;
+  const isLitActive = manualLight !== null ? manualLight : isLitMobile;
 
   useEffect(() => {
     if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') {
@@ -85,21 +91,49 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     onNavigate(detailPath);
   };
 
-  const frameBorderClass = isLitMobile
+  const frameBorderClass = isLitActive
     ? 'border-[#C9A25E]'
-    : 'border-[#1C1D1F]/8 group-hover:border-[#C9A25E]';
+    : isForcedOff
+      ? 'border-[#1C1D1F]/8'
+      : 'border-[#1C1D1F]/8 group-hover:border-[#C9A25E]';
 
-  const footerBorderClass = isLitMobile
+  const footerBorderClass = isLitActive
     ? 'border-[#C9A25E]'
-    : 'border-[#1C1D1F]/12 group-hover:border-[#C9A25E]';
+    : isForcedOff
+      ? 'border-[#1C1D1F]/12'
+      : 'border-[#1C1D1F]/12 group-hover:border-[#C9A25E]';
 
-  const titleColorClass = isLitMobile
+  const titleColorClass = isLitActive
     ? 'text-[#8E6F3A]'
-    : 'text-[#1C1D1F] group-hover:text-[#8E6F3A]';
+    : isForcedOff
+      ? 'text-[#1C1D1F]'
+      : 'text-[#1C1D1F] group-hover:text-[#8E6F3A]';
 
-  const arrowMotionClass = isLitMobile
+  const arrowMotionClass = isLitActive
     ? 'translate-x-0.5 -translate-y-0.5 text-[#C9A25E]'
-    : 'text-[#1C1D1F]/40 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#C9A25E]';
+    : isForcedOff
+      ? 'text-[#1C1D1F]/40'
+      : 'text-[#1C1D1F]/40 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#C9A25E]';
+
+  const overlayOpacityClass = isForcedOn
+    ? 'opacity-100'
+    : isForcedOff
+      ? 'opacity-0'
+      : isLitMobile
+        ? 'opacity-100'
+        : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100';
+
+  const baseFilterClass = hoverImage
+    ? isForcedOn || (!isForcedOff && isLitMobile)
+      ? 'scale-[1.015]'
+      : isForcedOff
+        ? ''
+        : 'group-hover:scale-[1.015]'
+    : isForcedOn || (!isForcedOff && isLitMobile)
+      ? 'scale-[1.015] brightness-[1.08] contrast-[1.02]'
+      : isForcedOff
+        ? ''
+        : 'group-hover:scale-[1.015] group-hover:brightness-[1.08] group-hover:contrast-[1.02]';
 
   return (
     <a
@@ -108,7 +142,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       onClick={handleClick}
       data-testid="product-card"
       data-light-mode={hoverImage ? 'crossfade' : 'glow'}
-      data-lit={isLitMobile ? 'true' : 'false'}
+      data-lit={isLitActive ? 'true' : 'false'}
       className="group flex h-full flex-col focus-visible:outline-none"
     >
       <div
@@ -116,15 +150,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       >
         {/* Default State (Light Off) */}
         <div
-          className={`h-full w-full transition-[transform,filter] duration-700 ease-in-out ${
-            hoverImage
-              ? isLitMobile
-                ? 'scale-[1.015]'
-                : 'group-hover:scale-[1.015]'
-              : isLitMobile
-                ? 'scale-[1.015] brightness-[1.08] contrast-[1.02]'
-                : 'group-hover:scale-[1.015] group-hover:brightness-[1.08] group-hover:contrast-[1.02]'
-          }`}
+          className={`h-full w-full transition-[transform,filter] duration-700 ease-in-out ${baseFilterClass}`}
         >
           <SafeImage
             src={product.coverImage}
@@ -138,11 +164,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         {hoverImage ? (
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ease-in-out ${
-              isLitMobile
-                ? 'opacity-100'
-                : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'
-            }`}
+            className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ease-in-out ${overlayOpacityClass}`}
           >
             <SafeImage
               src={hoverImage}
@@ -155,11 +177,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           /* Fallback Warm Daylight Glow Overlay when only 1 image exists */
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ease-in-out ${
-              isLitMobile
-                ? 'opacity-100'
-                : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'
-            }`}
+            className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ease-in-out ${overlayOpacityClass}`}
           >
             <div
               className={`h-full w-full ${
@@ -173,6 +191,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             )}
           </div>
         )}
+
+        {/* Discreet Tactile Single Wall Switch in corner */}
+        <div className="absolute bottom-3 right-3 z-10">
+          <WallLightSwitch
+            size="compact"
+            isOn={isLitActive}
+            onToggle={(nextOn) => setManualLight(nextOn)}
+            locale={locale}
+          />
+        </div>
       </div>
 
       {variant === 'related' ? (

@@ -4,6 +4,8 @@ import { UI_COPY } from '../data/seedData';
 import { filterProductsByCategory, findCategoryById, sortCategories } from '../utils/catalogLogic';
 import { ProductCard } from './ProductCard';
 
+import { HouseLightingNavigator } from './HouseLightingNavigator';
+
 interface CollectionPageProps {
   categories: Category[];
   products: Product[];
@@ -32,9 +34,8 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
       ? sortedCategories.find((c) => c.seo.slug === activeCategorySlug)
       : undefined;
 
-  const handleLink = (event: React.MouseEvent<HTMLAnchorElement>, path: string) => {
-    event.preventDefault();
-    onNavigate(path);
+  const handleSelectCategory = (slug: string | null) => {
+    onNavigate(slug ? `/koleksiyon/${slug}` : '/koleksiyon');
   };
 
   return (
@@ -60,61 +61,14 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
           </p>
         </div>
 
-        {/* Horizontal Hairline Underline Filter Bar */}
-        <div
-          role="tablist"
-          aria-label={locale === 'tr' ? 'Kategori filtreleri' : 'Category filters'}
-          className="mt-12 flex items-center gap-7 overflow-x-auto border-b border-[#1C1D1F]/12 pb-px"
-        >
-          <a
-            role="tab"
-            aria-selected={!activeCategorySlug || activeCategorySlug === 'all'}
-            href="/koleksiyon"
-            onClick={(e) => handleLink(e, '/koleksiyon')}
-            className={`relative shrink-0 pb-4 text-[13px] tracking-[0.06em] transition-colors whitespace-nowrap ${
-              !activeCategorySlug || activeCategorySlug === 'all'
-                ? 'text-[#1C1D1F] font-medium'
-                : 'text-[#1C1D1F]/55 hover:text-[#1C1D1F]'
-            }`}
-          >
-            {copy.allLabel}
-            <span
-              aria-hidden="true"
-              className={`absolute inset-x-0 bottom-0 h-[1.5px] bg-[#C9A25E] transition-transform duration-200 origin-left ${
-                !activeCategorySlug || activeCategorySlug === 'all'
-                  ? 'scale-x-100'
-                  : 'scale-x-0'
-              }`}
-            />
-          </a>
-
-          {sortedCategories.map((category) => {
-            const isSelected = activeCategorySlug === category.seo.slug;
-            const path = `/koleksiyon/${category.seo.slug}`;
-            return (
-              <a
-                key={category.id}
-                role="tab"
-                aria-selected={isSelected}
-                href={path}
-                onClick={(e) => handleLink(e, path)}
-                className={`relative shrink-0 pb-4 text-[13px] tracking-[0.06em] transition-colors whitespace-nowrap ${
-                  isSelected
-                    ? 'text-[#1C1D1F] font-medium'
-                    : 'text-[#1C1D1F]/55 hover:text-[#1C1D1F]'
-                }`}
-              >
-                {category.name[locale]}
-                <span
-                  aria-hidden="true"
-                  className={`absolute inset-x-0 bottom-0 h-[1.5px] bg-[#C9A25E] transition-transform duration-200 origin-left ${
-                    isSelected ? 'scale-x-100' : 'scale-x-0'
-                  }`}
-                />
-              </a>
-            );
-          })}
-        </div>
+        {/* Interactive 3D Isometric Cutaway Villa Category Filter */}
+        <HouseLightingNavigator
+          categories={sortedCategories}
+          products={products}
+          activeCategorySlug={activeCategorySlug}
+          locale={locale}
+          onSelectCategory={handleSelectCategory}
+        />
       </section>
 
       {/* Airy 3-Column Product Gallery Grid — NO prices, only Name & SKU */}

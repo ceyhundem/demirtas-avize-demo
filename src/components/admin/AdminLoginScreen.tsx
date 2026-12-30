@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, Eye, EyeOff, Lock } from 'lucide-react';
+import { ArrowLeft, Eye, EyeOff, Lock, Sparkles } from 'lucide-react';
 import { AdminSessionUser, AdminUserRecord } from '../../types/auth';
 import { BRAND_CONTACT } from '../../types/catalog';
 import { authenticateDemoUser } from '../../utils/authLogic';
@@ -46,45 +46,56 @@ export const AdminLoginScreen: React.FC<AdminLoginScreenProps> = ({
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#161616] px-5 py-12 text-[#EDEBE6]">
-      {/* Restrained warm daylight radial glow */}
+    <div className="admin-modern relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#0F1115] px-5 py-12 font-sans text-slate-100">
+      {/* Subtle modern ambient mesh glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(ellipse 46% 42% at 50% 24%, rgba(201,162,94,0.14) 0%, rgba(22,22,22,0) 75%)',
-        }}
+        className="pointer-events-none absolute -top-32 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full opacity-25 blur-3xl bg-[radial-gradient(ellipse_at_center,rgba(245,158,11,0.55)_0%,rgba(217,119,6,0.12)_45%,rgba(15,17,21,0)_75%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_90%,rgba(99,102,241,0.08)_0%,transparent_42%)]"
       />
 
       <div className="relative z-10 w-full max-w-[440px]">
-        {/* Brand lockup */}
-        <div className="mb-8 text-center">
-          <p className="font-serif text-2xl font-medium tracking-[0.18em] text-[#EDEBE6] sm:text-[26px]">
-            {BRAND_CONTACT.wordmark}
+        {/* Modern Brand Lockup */}
+        <div className="mb-8 flex flex-col items-center text-center">
+          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-sm font-bold tracking-tight text-[#0F1115] shadow-lg shadow-amber-500/20">
+            DA
+          </div>
+          <p className="text-xl font-semibold tracking-tight text-white">
+            {BRAND_CONTACT.brandName}
           </p>
-          <p className="mt-2 text-xs tracking-[0.18em] text-[#C9A25E]">
-            YÖNETİM GİRİŞİ
-          </p>
+          <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-medium text-amber-400">
+            <Sparkles className="h-3 w-3" strokeWidth={1.75} />
+            <span>Yönetim Paneli</span>
+          </span>
         </div>
 
-        {/* Login Card */}
+        {/* Modern Glass Card */}
         <form
           onSubmit={handleSubmit}
-          className="border border-[#EDEBE6]/14 bg-[#1C1D1F] p-7 sm:p-9"
+          className="rounded-2xl border border-white/10 bg-[#161920]/90 p-7 shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-8"
         >
-          <div className="mb-6 flex items-center gap-2.5 border-b border-[#EDEBE6]/10 pb-4">
-            <Lock className="h-4 w-4 text-[#C9A25E]" strokeWidth={1.35} />
-            <h1 className="font-sans text-sm font-medium tracking-[0.06em] text-[#EDEBE6]">
-              Hesabınızla Oturum Açın
-            </h1>
+          <div className="mb-6 flex items-center gap-2.5 border-b border-white/8 pb-4">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/12 text-amber-400">
+              <Lock className="h-4 w-4" strokeWidth={1.75} />
+            </span>
+            <div>
+              <h1 className="text-sm font-semibold text-white">
+                Hesabınızla Oturum Açın
+              </h1>
+              <p className="text-xs text-slate-400">
+                Yetkili hesabınızla devam edin
+              </p>
+            </div>
           </div>
 
-          <div className="space-y-5">
+          <div className="space-y-4">
             <div>
               <label
                 htmlFor="login-identifier"
-                className="mb-1.5 block text-xs tracking-[0.08em] text-[#EDEBE6]/72"
+                className="mb-1.5 block text-xs font-medium text-slate-300"
               >
                 Kullanıcı Adı veya E-posta
               </label>
@@ -95,14 +106,14 @@ export const AdminLoginScreen: React.FC<AdminLoginScreenProps> = ({
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
                 placeholder="admin"
-                className="w-full border border-[#EDEBE6]/18 bg-[#161616] px-4 py-3 text-sm text-[#EDEBE6] placeholder:text-[#EDEBE6]/30 transition-colors focus:border-[#C9A25E] focus:outline-none"
+                className="w-full rounded-lg border border-white/12 bg-[#0F1115] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 transition-all focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
               />
             </div>
 
             <div>
               <label
                 htmlFor="login-password"
-                className="mb-1.5 block text-xs tracking-[0.08em] text-[#EDEBE6]/72"
+                className="mb-1.5 block text-xs font-medium text-slate-300"
               >
                 Şifre
               </label>
@@ -114,18 +125,18 @@ export const AdminLoginScreen: React.FC<AdminLoginScreenProps> = ({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full border border-[#EDEBE6]/18 bg-[#161616] py-3 pl-4 pr-11 text-sm text-[#EDEBE6] placeholder:text-[#EDEBE6]/30 transition-colors focus:border-[#C9A25E] focus:outline-none"
+                  className="w-full rounded-lg border border-white/12 bg-[#0F1115] py-2.5 pl-3.5 pr-11 text-sm text-white placeholder:text-slate-500 transition-all focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Şifreyi gizle' : 'Şifreyi göster'}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#EDEBE6]/45 transition-colors hover:text-[#C9A25E]"
+                  className="absolute right-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-white/5 hover:text-white"
                 >
                   {showPassword ? (
-                    <EyeOff className="h-4 w-4" strokeWidth={1.35} />
+                    <EyeOff className="h-4 w-4" strokeWidth={1.6} />
                   ) : (
-                    <Eye className="h-4 w-4" strokeWidth={1.35} />
+                    <Eye className="h-4 w-4" strokeWidth={1.6} />
                   )}
                 </button>
               </div>
@@ -134,7 +145,7 @@ export const AdminLoginScreen: React.FC<AdminLoginScreenProps> = ({
             {errorMessage && (
               <p
                 role="alert"
-                className="border border-[#C95C5C]/40 bg-[#C95C5C]/10 px-3.5 py-2.5 text-xs text-[#F5B8B8]"
+                className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-200"
               >
                 {errorMessage}
               </p>
@@ -142,17 +153,17 @@ export const AdminLoginScreen: React.FC<AdminLoginScreenProps> = ({
 
             <button
               type="submit"
-              className="mt-2 flex min-h-[48px] w-full items-center justify-center border border-[#C9A25E] bg-[#C9A25E] px-6 py-3 text-xs font-medium tracking-[0.14em] text-[#161616] transition-colors duration-200 hover:bg-transparent hover:text-[#EDEBE6]"
+              className="mt-2 flex min-h-[44px] w-full items-center justify-center rounded-lg bg-amber-500 px-5 py-2.5 text-sm font-semibold text-[#0F1115] shadow-sm shadow-amber-500/20 transition-all duration-150 hover:bg-amber-400 active:scale-[0.99]"
             >
-              GİRİŞ YAP
+              Giriş Yap
             </button>
           </div>
         </form>
 
-        {/* Subtle Demo Accounts Helper */}
-        <div className="mt-6 border border-[#EDEBE6]/10 bg-[#1C1D1F]/65 p-5">
-          <p className="mb-3 text-[11px] tracking-[0.12em] text-[#C9A25E]">
-            TEST HESAPLARI (HIZLI DOLDUR)
+        {/* Demo Accounts Helper */}
+        <div className="mt-5 rounded-2xl border border-white/8 bg-[#161920]/70 p-4 backdrop-blur-md">
+          <p className="mb-3 px-1 text-[11px] font-medium tracking-[0.04em] text-slate-400">
+            Test Hesapları · Hızlı Doldur
           </p>
           <div className="space-y-2">
             {DEMO_LOGIN_HINTS.map((hint) => (
@@ -160,17 +171,17 @@ export const AdminLoginScreen: React.FC<AdminLoginScreenProps> = ({
                 key={hint.username}
                 type="button"
                 onClick={() => applyDemoCredentials(hint.username, hint.demoPass)}
-                className="flex w-full items-center justify-between gap-3 border border-[#EDEBE6]/10 bg-[#161616]/75 px-3.5 py-2.5 text-left transition-colors hover:border-[#C9A25E]/60"
+                className="flex w-full items-center justify-between gap-3 rounded-xl border border-white/8 bg-[#0F1115]/80 px-3.5 py-2.5 text-left transition-all hover:border-amber-500/50 hover:bg-white/[0.04]"
               >
                 <div className="min-w-0">
-                  <p className="text-xs font-medium text-[#EDEBE6]">
+                  <p className="text-xs font-medium text-white">
                     {hint.roleLabel}
                   </p>
-                  <p className="truncate text-[11px] text-[#EDEBE6]/50">
+                  <p className="truncate text-[11px] text-slate-400">
                     {hint.summary}
                   </p>
                 </div>
-                <span className="shrink-0 font-mono text-[11px] text-[#C9A25E]/90">
+                <span className="shrink-0 rounded-full bg-amber-500/12 px-2.5 py-1 font-mono text-[10px] font-medium text-amber-300">
                   {hint.username} / {hint.demoPass}
                 </span>
               </button>
@@ -183,9 +194,9 @@ export const AdminLoginScreen: React.FC<AdminLoginScreenProps> = ({
           <button
             type="button"
             onClick={onNavigateHome}
-            className="inline-flex items-center gap-2 text-xs tracking-[0.08em] text-[#EDEBE6]/55 transition-colors hover:text-[#C9A25E]"
+            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-slate-400 transition-colors hover:bg-white/5 hover:text-white"
           >
-            <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.35} />
+            <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.6} />
             <span>Ana Sayfaya Dön</span>
           </button>
         </div>

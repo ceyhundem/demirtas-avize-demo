@@ -41,12 +41,12 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#EDEBE6]/10 bg-[#161616]/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-[1380px] items-center justify-between gap-8 px-6 md:h-20 lg:px-10">
+      <div className="mx-auto flex h-16 max-w-[1380px] items-center justify-between gap-2 px-4 sm:gap-6 sm:px-6 md:h-20 md:gap-8 lg:px-10">
         {/* Zone 1: Single-element serif wordmark */}
         <a
           href="/"
           onClick={(e) => handleLink(e, '/')}
-          className="font-serif text-xl font-medium tracking-[0.18em] text-[#EDEBE6] transition-colors duration-200 hover:text-[#C9A25E] whitespace-nowrap shrink-0 md:text-2xl"
+          className="font-serif text-[13px] font-medium tracking-[0.07em] text-[#EDEBE6] transition-colors duration-200 hover:text-[#C9A25E] whitespace-nowrap shrink-0 sm:text-lg sm:tracking-[0.14em] md:text-2xl md:tracking-[0.18em]"
         >
           {BRAND_CONTACT.wordmark}
         </a>
@@ -80,11 +80,11 @@ export const Header: React.FC<HeaderProps> = ({
         </nav>
 
         {/* Zone 3: Minimal TR | EN switcher + mobile menu button */}
-        <div className="flex items-center gap-4 shrink-0">
+        <div className="flex items-center gap-2 shrink-0 sm:gap-4">
           <div
             role="group"
             aria-label={locale === 'tr' ? 'Dil seçimi' : 'Language selector'}
-            className="flex items-center gap-2 text-xs tracking-[0.14em]"
+            className="flex items-center gap-1.5 text-[11px] tracking-[0.1em] sm:gap-2 sm:text-xs sm:tracking-[0.14em]"
           >
             <button
               type="button"

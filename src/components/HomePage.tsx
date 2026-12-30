@@ -24,31 +24,6 @@ export const HomePage: React.FC<HomePageProps> = ({
     onNavigate(path);
   };
 
-  // Asymmetric 12-column editorial rhythm for up to 6+ categories
-  const getGridSpanClass = (index: number) => {
-    const pattern = [
-      'md:col-span-7',
-      'md:col-span-5',
-      'md:col-span-4',
-      'md:col-span-4',
-      'md:col-span-4',
-      'md:col-span-12',
-    ];
-    return pattern[index % pattern.length];
-  };
-
-  const getAspectClass = (index: number) => {
-    const pattern = [
-      'aspect-[4/3] md:aspect-auto md:h-[460px] lg:h-[500px]',
-      'aspect-[4/3] md:aspect-auto md:h-[460px] lg:h-[500px]',
-      'aspect-[4/5]',
-      'aspect-[4/5]',
-      'aspect-[4/5]',
-      'aspect-[16/9] md:aspect-auto md:h-[300px]',
-    ];
-    return pattern[index % pattern.length];
-  };
-
   return (
     <div className="bg-[#161616] text-[#EDEBE6]">
       {/* Full-width Atmospheric Hero */}
@@ -109,19 +84,19 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* Asymmetric / Editorial Category Showcase */}
-      <section className="mx-auto max-w-[1380px] px-6 py-20 lg:px-10 lg:py-28">
-        <div className="mb-14 flex flex-col justify-between gap-6 border-b border-[#EDEBE6]/10 pb-8 md:flex-row md:items-end">
+      {/* Compact Architectural Category Index */}
+      <section className="mx-auto max-w-[1380px] px-6 py-14 lg:px-10 lg:py-20">
+        <div className="mb-8 flex flex-col justify-between gap-5 border-b border-[#EDEBE6]/10 pb-6 md:flex-row md:items-end">
           <div className="max-w-xl">
-            <p className="mb-3 text-xs tracking-[0.16em] text-[#C9A25E]">
+            <p className="mb-2 text-xs tracking-[0.16em] text-[#C9A25E]">
               {copy.hero.scrollHint}
             </p>
-            <h2 className="font-serif text-[clamp(2rem,3.4vw,3rem)] font-normal leading-tight text-[#EDEBE6]">
+            <h2 className="font-serif text-[clamp(1.85rem,2.8vw,2.5rem)] font-normal leading-tight text-[#EDEBE6]">
               {copy.home.categoriesTitle}
             </h2>
           </div>
-          <div className="flex flex-col items-start gap-4 md:items-end">
-            <p className="max-w-sm text-[13px] leading-relaxed text-[#EDEBE6]/65 md:text-right">
+          <div className="flex flex-col items-start gap-3 md:items-end">
+            <p className="max-w-sm text-[13px] leading-relaxed text-[#EDEBE6]/62 md:text-right">
               {copy.home.categoriesIntro}
             </p>
             <a
@@ -135,10 +110,12 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-7">
+        <div
+          data-testid="home-category-grid"
+          className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4"
+        >
           {sortedCategories.map((category, index) => {
             const name = category.name[locale];
-            const desc = category.description[locale];
             const path = `/koleksiyon/${category.seo.slug}`;
             const isBlueprint = category.coverImage.startsWith('blueprint:');
 
@@ -147,38 +124,39 @@ export const HomePage: React.FC<HomePageProps> = ({
                 key={category.id}
                 href={path}
                 onClick={(e) => handleLink(e, path)}
-                className={`group relative block overflow-hidden border border-[#EDEBE6]/12 bg-[#1C1D1F] transition-colors duration-200 hover:border-[#C9A25E]/70 ${getGridSpanClass(index)}`}
+                data-testid="home-category-card"
+                className="group relative block overflow-hidden border border-[#EDEBE6]/12 bg-[#1C1D1F] transition-colors duration-300 hover:border-[#C9A25E]/80"
               >
-                <div className={`relative w-full overflow-hidden ${getAspectClass(index)} ${isBlueprint ? 'bg-[#1A1B1D]' : 'bg-[#232426]'}`}>
+                <div
+                  className={`relative h-[200px] w-full overflow-hidden sm:h-[220px] lg:h-[236px] ${
+                    isBlueprint ? 'bg-[#1A1B1D]' : 'bg-[#232426]'
+                  }`}
+                >
                   <SafeImage
                     src={category.coverImage}
                     alt={category.seo.imageAlt || name}
                     tone="dark"
-                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    compact
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                   />
                   <div
                     aria-hidden="true"
                     className={`pointer-events-none absolute inset-0 bg-gradient-to-t ${
                       isBlueprint
-                        ? 'from-[#161616]/90 via-[#161616]/15 to-transparent'
-                        : 'from-[#161616]/92 via-[#161616]/35 to-transparent'
+                        ? 'from-[#161616]/92 via-[#161616]/25 to-transparent'
+                        : 'from-[#161616]/92 via-[#161616]/32 to-transparent'
                     }`}
                   />
-                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 md:p-7">
-                    <div>
-                      <span className="mb-1.5 block font-sans text-[11px] tabular-nums tracking-[0.16em] text-[#C9A25E]">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                      <h3 className="font-serif text-2xl font-normal tracking-[0.01em] text-[#EDEBE6] md:text-[28px]">
-                        {name}
-                      </h3>
-                      <p className="mt-1.5 max-w-md text-[13px] leading-relaxed text-[#EDEBE6]/78">
-                        {desc}
-                      </p>
-                    </div>
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-[#EDEBE6]/25 text-[#EDEBE6] transition-colors duration-200 group-hover:border-[#C9A25E] group-hover:bg-[#C9A25E] group-hover:text-[#161616]">
-                      <ArrowUpRight className="h-4 w-4" strokeWidth={1.25} />
+                  <span className="absolute right-3 top-3 inline-flex h-7 w-7 items-center justify-center border border-[#EDEBE6]/20 bg-[#161616]/55 text-[#EDEBE6]/85 transition-colors duration-200 group-hover:border-[#C9A25E] group-hover:bg-[#C9A25E] group-hover:text-[#161616]">
+                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.25} />
+                  </span>
+                  <div className="absolute inset-x-0 bottom-0 p-4">
+                    <span className="mb-1 block font-sans text-[10px] tabular-nums tracking-[0.16em] text-[#C9A25E]">
+                      {String(index + 1).padStart(2, '0')}
                     </span>
+                    <h3 className="font-serif text-[19px] font-normal leading-snug tracking-[0.01em] text-[#EDEBE6] transition-colors group-hover:text-[#C9A25E]">
+                      {name}
+                    </h3>
                   </div>
                 </div>
               </a>

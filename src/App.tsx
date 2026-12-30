@@ -112,7 +112,7 @@ export default function App() {
 
   // Resolve active route
   const isAdmin = isAdminRoute(currentPath);
-  const categoryMatch = currentPath.match(/^\/koleksiyon\/([^/]+)$/);
+  const categoryMatch = currentPath.match(/^\/(?:koleksiyon|urunler)\/([^/]+)$/);
   const productMatch = currentPath.match(/^\/urun\/([^/]+)$/);
 
   const activeCategorySlug = categoryMatch ? decodeURIComponent(categoryMatch[1]) : null;
@@ -148,7 +148,7 @@ export default function App() {
           ? getEffectiveMetaTitle(activeCategory.seo.metaTitle, activeCategory.name.tr)
           : getEffectiveMetaTitle('', activeCategory.name.en);
       if (activeCategory.seo.metaDescription) desc = activeCategory.seo.metaDescription;
-    } else if (currentPath === '/koleksiyon') {
+    } else if (currentPath === '/koleksiyon' || currentPath === '/urunler') {
       title =
         locale === 'tr'
           ? 'Koleksiyonlar | Demirtaş Aydınlatma Samsun'
@@ -208,7 +208,7 @@ export default function App() {
     <HomePage categories={categories} locale={locale} onNavigate={navigate} />
   );
 
-  if (currentPath === '/koleksiyon' || categoryMatch) {
+  if (currentPath === '/koleksiyon' || currentPath === '/urunler' || categoryMatch) {
     pageContent = (
       <CollectionPage
         categories={categories}

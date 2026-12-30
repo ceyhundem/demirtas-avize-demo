@@ -2,9 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, MessageSquare } from 'lucide-react';
 import { Category, Locale, Product } from '../types/catalog';
 import { UI_COPY } from '../data/seedData';
-import { buildWhatsAppUrl, findCategoryById } from '../utils/catalogLogic';
+import { buildWhatsAppUrl, findCategoryById, isBlueprintMedia, resolveProductHoverImage } from '../utils/catalogLogic';
 import { SafeImage } from './SafeImage';
 import { ProductCard } from './ProductCard';
+import { WallLightSwitch } from './WallLightSwitch';
 import { parseBlueprintVariant } from './TechnicalDrawing';
 
 interface ProductDetailPageProps {
@@ -24,9 +25,11 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 }) => {
   const copy = UI_COPY[locale].detail;
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [isLightOn, setIsLightOn] = useState(false);
 
   useEffect(() => {
     setSelectedIndex(0);
+    setIsLightOn(false);
   }, [product?.id]);
 
   if (!product) {
@@ -50,15 +53,46 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
   const name = product.name[locale];
   const category = findCategoryById(categories, product.categoryId);
+  const hoverImage = resolveProductHoverImage(product);
   const mediaList = Array.from(
     new Set([
       product.coverImage,
-      ...(product.hoverImage?.trim() ? [product.hoverImage.trim()] : []),
+      ...(hoverImage ? [hoverImage] : []),
       ...product.galleryImages.filter(Boolean),
     ])
   );
   const activeMedia = mediaList[selectedIndex] ?? product.coverImage;
+  const isBlueprintActive = isBlueprintMedia(activeMedia);
+  const showInteractiveLightStage =
+    !isBlueprintActive &&
+    (activeMedia === product.coverImage || (hoverImage && activeMedia === hoverImage));
   const whatsappUrl = buildWhatsAppUrl(name, product.sku, locale);
+
+  const handleToggleLight = (nextOn: boolean) => {
+    setIsLightOn(nextOn);
+    if (isBlueprintActive) {
+      setSelectedIndex(0);
+    } else if (hoverImage) {
+      const hoverIdx = mediaList.indexOf(hoverImage);
+      if (nextOn && hoverIdx !== -1) {
+        setSelectedIndex(hoverIdx);
+      } else if (!nextOn) {
+        setSelectedIndex(0);
+      }
+    }
+  };
+
+  const handleSelectThumb = (idx: number) => {
+    const src = mediaList[idx];
+    setSelectedIndex(idx);
+    if (hoverImage && src === hoverImage) {
+      setIsLightOn(true);
+    } else if (src === product.coverImage) {
+      setIsLightOn(false);
+    } else if (isBlueprintMedia(src)) {
+      setIsLightOn(false);
+    }
+  };
 
   const relatedProducts = allProducts
     .filter((p) => p.id !== product.id && (p.categoryId === product.categoryId || p.featured))
@@ -117,48 +151,113 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
       {/* Main Split Gallery & Specifications */}
       <section className="mx-auto max-w-[1380px] px-6 pb-20 pt-8 lg:px-10 lg:pb-28 lg:pt-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
-          {/* Left: Gallery */}
+          {/* Left: Gallery + Tactile Single Wall Switch */}
           <div className="space-y-4 lg:col-span-7">
-            <div className="relative aspect-[4/3] w-full overflow-hidden border border-[#1C1D1F]/10 bg-[#ECE9E2]">
-              <SafeImage
-                src={activeMedia}
-                alt={product.seo.imageAlt || name}
-                tone="light"
-                loading="eager"
-                className="h-full w-full object-cover"
-              />
-            </div>
+            <div
+              data-testid="detail-light-stage"
+              data-light-on={isLightOn ? 'true' : 'false'}
+              className={`relative aspect-[4/3] w-full overflow-hidden border bg-[#ECE9E2] transition-colors duration-700 ease-in-out ${
+                isLightOn && !isBlueprintActive ? 'border-[#C9A25E]' : 'border-[#1C1D1F]/10'
+              }`}
+            >
+              {showInteractiveLightStage ? (
+                <>
+                  {/* Base OFF image */}
+                  <div
+                    className={`h-full w-full transition-[transform,filter] duration-700 ease-in-out ${
+                      isLightOn && !hoverImage ? 'brightness-[1.09] contrast-[1.02] scale-[1.01]' : ''
+                    }`}
+                  >
+                    <SafeImage
+                      src={product.coverImage}
+                      alt={product.seo.imageAlt || name}
+                      tone="light"
+                      loading="eager"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
 
-            {mediaList.length > 1 && (
-              <div className="flex flex-wrap gap-3">
-                {mediaList.map((src, idx) => {
-                  const isActive = idx === selectedIndex;
-                  const isBlueprint = Boolean(parseBlueprintVariant(src));
-                  return (
-                    <button
-                      key={`${src}-${idx}`}
-                      type="button"
-                      onClick={() => setSelectedIndex(idx)}
-                      aria-label={`${isBlueprint ? copy.drawingCaption : copy.photoCaption} ${idx + 1}`}
-                      aria-pressed={isActive}
-                      className={`group relative aspect-[4/3] w-24 overflow-hidden border transition-colors ${
-                        isActive
-                          ? 'border-[#C9A25E]'
-                          : 'border-[#1C1D1F]/15 hover:border-[#1C1D1F]/45'
+                  {/* Secondary ON image cross-fade */}
+                  {hoverImage ? (
+                    <div
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ease-in-out ${
+                        isLightOn ? 'opacity-100' : 'opacity-0'
                       }`}
                     >
                       <SafeImage
-                        src={src}
-                        alt={`${name} ${idx + 1}`}
+                        src={hoverImage}
+                        alt={`${name} — ${locale === 'tr' ? 'ışık açık görünüm' : 'illuminated view'}`}
                         tone="light"
-                        compact
+                        loading="eager"
                         className="h-full w-full object-cover"
                       />
-                    </button>
-                  );
-                })}
-              </div>
-            )}
+                    </div>
+                  ) : (
+                    /* Warm ambient amber glow fallback overlay */
+                    <div
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ease-in-out ${
+                        isLightOn ? 'opacity-100' : 'opacity-0'
+                      }`}
+                    >
+                      <div className="h-full w-full bg-[radial-gradient(ellipse_74%_64%_at_50%_42%,rgba(255,224,158,0.36)_0%,rgba(201,162,94,0.16)_48%,rgba(201,162,94,0)_78%)] mix-blend-soft-light shadow-[inset_0_0_54px_rgba(201,162,94,0.22)]" />
+                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(255,232,178,0.20)_0%,rgba(201,162,94,0.06)_44%,rgba(201,162,94,0)_74%)]" />
+                    </div>
+                  )}
+                </>
+              ) : (
+                <SafeImage
+                  src={activeMedia}
+                  alt={product.seo.imageAlt || name}
+                  tone="light"
+                  loading="eager"
+                  className="h-full w-full object-cover"
+                />
+              )}
+            </div>
+
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              {mediaList.length > 1 ? (
+                <div className="flex flex-wrap gap-3">
+                  {mediaList.map((src, idx) => {
+                    const isActive = idx === selectedIndex;
+                    const isBlueprint = Boolean(parseBlueprintVariant(src));
+                    return (
+                      <button
+                        key={`${src}-${idx}`}
+                        type="button"
+                        onClick={() => handleSelectThumb(idx)}
+                        aria-label={`${isBlueprint ? copy.drawingCaption : copy.photoCaption} ${idx + 1}`}
+                        aria-pressed={isActive}
+                        className={`group relative aspect-[4/3] w-20 overflow-hidden border transition-colors sm:w-24 ${
+                          isActive
+                            ? 'border-[#C9A25E]'
+                            : 'border-[#1C1D1F]/15 hover:border-[#1C1D1F]/45'
+                        }`}
+                      >
+                        <SafeImage
+                          src={src}
+                          alt={`${name} ${idx + 1}`}
+                          tone="light"
+                          compact
+                          className="h-full w-full object-cover"
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div />
+              )}
+
+              <WallLightSwitch
+                isOn={isLightOn}
+                onToggle={handleToggleLight}
+                locale={locale}
+                className="sm:w-[292px] shrink-0"
+              />
+            </div>
           </div>
 
           {/* Right: Editorial Details, Specs Table & WhatsApp Inquiry CTA */}
